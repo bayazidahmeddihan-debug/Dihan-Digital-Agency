@@ -30,7 +30,9 @@
 [hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.step:active,.mod:active,.item:active,.grades button:active{background:var(--tint)}
+.btn.ghost:active{background:var(--tint)}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 input,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
 textarea{min-height:120px;resize:vertical}
@@ -45,7 +47,7 @@ main{flex:1;overflow-y:auto;padding:16px 16px 24px;-webkit-overflow-scrolling:to
 main>section{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
 
 nav.tabs{display:flex;border-top:1px solid var(--line);background:var(--surface);padding-bottom:env(safe-area-inset-bottom,0px)}
-nav.tabs button{flex:1;padding:12px 4px 10px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border-top:2px solid transparent;margin-top:-1px}
+nav.tabs button{flex:1;min-height:52px;padding:12px 4px 10px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border-top:2px solid transparent;margin-top:-1px}
 nav.tabs button[aria-selected="true"]{color:var(--accent);border-top-color:var(--accent)}
 
 .topline{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
@@ -176,7 +178,7 @@ pre.prompt{white-space:pre-wrap;font:13px/1.5 var(--body);background:var(--tint)
     <button role="tab" data-tab="progress">Progress</button>
   </nav>
 </div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* ===================== DATA ===================== */
@@ -446,13 +448,14 @@ function queue(){ const act=new Set(activeModules().map(m=>m.id)); const cards=a
 function streak(){ let n=0, d=today(); while(S.days[d] && S.days[d].reviewed>=SESSION_MIN_FOR_STREAK){ n++; d=addDays(d,-1);} return n; }
 
 /* ===================== AUDIO ===================== */
+const TTS=(typeof window!=="undefined"&&window.speechSynthesis)?window.speechSynthesis:null;
 let VOICE=null;
-function pickVoice(){ try{ const vs=speechSynthesis.getVoices(); if(!vs.length) return; const pref=["Google US English","Samantha","Microsoft Aria","Microsoft Jenny","en-US"];
+function pickVoice(){ if(!TTS) return; try{ const vs=TTS.getVoices(); if(!vs.length) return; const pref=["Google US English","Samantha","Microsoft Aria","Microsoft Jenny","en-US"];
   for(const p of pref){ const v=vs.find(v=>v.name.includes(p)||v.lang===p); if(v){VOICE=v;return;} } VOICE=vs.find(v=>v.lang&&v.lang.startsWith("en"))||vs[0]; }catch(e){} }
-if("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
-function speak(text,rate){ return new Promise(res=>{ try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); if(VOICE) u.voice=VOICE; u.lang="en-US"; u.rate=rate||0.92; u.onend=res; u.onerror=res; speechSynthesis.speak(u);}catch(e){res();} }); }
+if(TTS){ pickVoice(); try{ TTS.onvoiceschanged=pickVoice; }catch(e){} }
+function speak(text,rate){ if(!TTS){ toast("Audio isn't available in this browser"); return Promise.resolve(); } return new Promise(res=>{ try{ TTS.cancel(); const u=new SpeechSynthesisUtterance(text); if(VOICE) u.voice=VOICE; u.lang="en-US"; u.rate=rate||0.92; u.onend=res; u.onerror=res; TTS.speak(u);}catch(e){res();} }); }
 let shadowing=false;
-async function shadow(text,btn){ if(shadowing){ shadowing=false; speechSynthesis.cancel(); btn.textContent="Shadow x5"; return; }
+async function shadow(text,btn){ if(!TTS){ toast("Audio isn't available in this browser"); return; } if(shadowing){ shadowing=false; TTS.cancel(); btn.textContent="Shadow x5"; return; }
   shadowing=true; for(let i=1;i<=5;i++){ if(!shadowing) break; btn.textContent="Shadow "+i+"/5"; await speak(text); await new Promise(r=>setTimeout(r,1400)); }
   shadowing=false; btn.textContent="Shadow x5"; }
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -476,9 +479,11 @@ function copy(text){ const done=()=>toast("Copied"); const fb=()=>{ const ta=doc
 function setTab(t){ S.tab=t; view=null; save(); document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t)); render(); }
 document.getElementById("tabs").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b) setTab(b.dataset.tab); });
 let view=null; /* sub-view override: {kind:"session"|"shadow"|"script"|"module"|"card", ...} */
-function render(){ speechSynthesis && speechSynthesis.cancel(); shadowing=false; main.scrollTop=0; main.innerHTML="";
-  if(view){ ({session:renderSession,shadow:renderShadow,script:renderScript,module:renderModule,never:renderNever}[view.kind])(); return; }
-  ({today:renderToday,deck:renderDeck,words:renderWords,progress:renderProgress}[S.tab]||renderToday)(); }
+function render(){ try{ if(TTS) TTS.cancel(); }catch(e){} shadowing=false; main.scrollTop=0; main.innerHTML="";
+  try{
+    if(view){ ({session:renderSession,shadow:renderShadow,script:renderScript,module:renderModule,never:renderNever}[view.kind])(); return; }
+    ({today:renderToday,deck:renderDeck,words:renderWords,progress:renderProgress}[S.tab]||renderToday)();
+  }catch(e){ view=null; main.innerHTML='<section><div class="card"><div class="eyebrow">Something broke</div><p class="note">'+esc(e.message)+'</p><button class="btn ghost small" id="rst">Back to Today</button></div></section>'; main.querySelector("#rst").addEventListener("click",()=>{ S.tab="today"; save(); render(); }); } }
 
 /* ---- Today ---- */
 function renderToday(){ const q=queue(); const d=dayRec(); const p=phase(); const n=dayNum();
@@ -512,7 +517,7 @@ function renderSession(){ if(!view.list){ const q=queue(); view.list=q.due.conca
       ${isObj?'<p class="note bn">মনে মনে: এটা বাক্স ১ (আসল?), ২ (কাজ করবে?), নাকি ৩ (বাঁচব?)। তারপর জোরে বলো।</p>':'<p class="note bn">আগে নিজে জোরে বলার চেষ্টা করো। তারপর দেখো।</p>'}
       <div id="back" hidden>
         <div class="en ${c.en.length>90?"long":""}">${esc(c.en)}</div>
-        <div class="audio" style="margin-top:12px"><button class="btn ghost small" data-a="play">Play</button><button class="btn ghost small" data-a="shadow">Shadow x5</button>${SR?'<button class="btn ghost small" data-a="say">Say it</button>':""}</div>
+        <div class="audio" style="margin-top:12px">${TTS?'<button class="btn ghost small" data-a="play">Play</button><button class="btn ghost small" data-a="shadow">Shadow x5</button>':'<span class="note">Audio not available here. Open the file in Chrome for Play and Shadow.</span>'}${SR?'<button class="btn ghost small" data-a="say">Say it</button>':""}</div>
         <div class="say" id="say" hidden></div>
         ${c.bn?`<div class="bn" style="margin-top:12px;color:var(--muted)">${esc(c.bn)}</div>`:""}
         <div class="move bn" style="margin-top:12px"><b>The move · ${esc(c.tag)}</b>${esc(c.move)}</div>
@@ -528,7 +533,7 @@ function renderSession(){ if(!view.list){ const q=queue(); view.list=q.due.conca
   </section>`);
   s.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return;
     if(b.dataset.a==="exit"){ view=null; render(); return; }
-    if(b.dataset.a==="show"){ s.querySelector("#back").hidden=false; s.querySelector("#grades").hidden=false; b.hidden=true; speak(c.en); return; }
+    if(b.dataset.a==="show"){ s.querySelector("#back").hidden=false; s.querySelector("#grades").hidden=false; b.hidden=true; if(TTS) speak(c.en); return; }
     if(b.dataset.a==="play"){ speak(c.en); return; }
     if(b.dataset.a==="shadow"){ shadow(c.en,b); return; }
     if(b.dataset.a==="say"){ const box=s.querySelector("#say"); box.hidden=false; listen(c.en,box); return; }
@@ -553,7 +558,7 @@ function renderShadow(){ if(!view.list){ const all=allCards(); let list=all.filt
       <div class="meta"><span class="chip">${esc(modName(c.m))}</span></div>
       <div class="en ${c.en.length>90?"long":""}">${esc(c.en)}</div>
       <p class="note bn">Play শুনো। Shadow চালু করো আর সাথে সাথে বলো, একই গতি, একই থামা। পাঁচবার।</p>
-      <div class="audio"><button class="btn ghost small" data-a="play">Play</button><button class="btn primary small" data-a="shadow">Shadow x5</button>${SR?'<button class="btn ghost small" data-a="say">Say it</button>':""}</div>
+      <div class="audio">${TTS?'<button class="btn ghost small" data-a="play">Play</button><button class="btn primary small" data-a="shadow">Shadow x5</button>':'<span class="note">Audio not available here. Read the line aloud five times, slowly.</span>'}${SR?'<button class="btn ghost small" data-a="say">Say it</button>':""}</div>
       <div class="say" id="say" hidden></div>
       <div class="move bn"><b>The move · ${esc(c.tag)}</b>${esc(c.move)}</div>
       <button class="btn primary wide" data-a="next">Next line</button>
@@ -596,7 +601,7 @@ function renderModule(){ const m=MODULES.find(x=>x.id===view.m); const cards=all
     <button class="back" data-a="back">Deck</button>
     <div><div class="eyebrow bn">${esc(m.bn)}</div><h2 class="display" style="font-size:30px">${esc(m.name)}</h2></div>
     <div class="list">${cards.map(c=>{ const st=S.cards[c.id]; const state=!st||!st.due?"new":st.iv>=7?"mastered":"learning · "+st.iv+"d";
-      return `<div class="item" data-id="${c.id}"><span class="st">${state}${c.box?" · box "+c.box:""}</span><span class="en">${esc(c.en)}</span><span class="bn">${esc(c.cue)}</span><div class="audio"><button class="btn ghost small" data-a="play">Play</button><button class="btn ghost small" data-a="shadow">Shadow x5</button></div></div>`; }).join("")}</div>
+      return `<div class="item" data-id="${c.id}"><span class="st">${state}${c.box?" · box "+c.box:""}</span><span class="en">${esc(c.en)}</span><span class="bn">${esc(c.cue)}</span>${TTS?'<div class="audio"><button class="btn ghost small" data-a="play">Play</button><button class="btn ghost small" data-a="shadow">Shadow x5</button></div>':""}</div>`; }).join("")}</div>
   </section>`);
   s.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; if(b.dataset.a==="back"){ view=null; render(); return; } const it=b.closest(".item"); const c=cards.find(x=>x.id===it.dataset.id); if(b.dataset.a==="play") speak(c.en); else shadow(c.en,b); });
   main.appendChild(s); }
