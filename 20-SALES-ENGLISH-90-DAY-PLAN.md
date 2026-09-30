@@ -1,5 +1,5 @@
 # ২০ — Sales English: ৯০ দিনের প্ল্যান + Vocabulary App-এর blueprint
-*তৈরি: ৩০ সেপ্টেম্বর ২০২৬ · অবস্থা: **প্ল্যান — Bayazid-এর উত্তরের অপেক্ষায়** (প্রশ্ন নিচে, `INBOX.md`-তেও আছে)*
+*তৈরি: ৩০ সেপ্টেম্বর ২০২৬ · অবস্থা: **v1 app চালু (৩০ সেপ্টেম্বর)** — https://claude.ai/artifact/LaFdM11tryvytiYthFxydj · source `english/index.html` · উত্তর: Android · ৩০ মিন · "Dihan" · free voice app*
 
 > **লক্ষ্য (তোমার কথায়):** ১৫ দিনে sales script মুখে, ৩০ দিনে client meeting চালিয়ে নেওয়া যায়, ৯০ দিনে confident + clear + নিজে থেকে client handle। যেকোনো সময় client-এর সাথে কথা বলার জন্য ready।
 
@@ -232,7 +232,7 @@
 
 ---
 
-## ৭. তোমার কাছ থেকে যা লাগবে (উত্তর দিলে build শুরু)
+## ৭. প্রশ্ন ও উত্তর (৩০ সেপ্টেম্বর: ১ Android · ২ ৩০ মিন, যেকোনো সময় · ৩ পরে · ৪ Dihan · ৫ free)
 
 **Build বদলে দেয় এমন প্রশ্ন (এগুলো লাগবেই):**
 

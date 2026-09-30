@@ -38,19 +38,15 @@
 
 *কাজ আটকে থাকলে এখানে থাকবে — কী লাগবে ও কেন, সেই ব্যাখ্যাসহ।*
 
-- **2026-09-30 — Sales English app build শুরু করতে ৫টা উত্তর লাগবে** (পুরো প্ল্যান: `20-SALES-ENGLISH-90-DAY-PLAN.md` §7)। এখানেই নিচে লিখে দাও:
-  1. Device: Android / iPhone / laptop? → speech recognition কোথায় চলবে সেটা ঠিক করে
-  2. দিনে কত মিনিট (২০/৩০/৪৫) আর কোন সময়ে? → দৈনিক block এই সংখ্যায় সাজানো হবে
-  3. Baseline: `19-OBJECTION-CLOSE-PAYMENT.md` Part 5-এর "প্রথম ৩০ সেকেন্ড" জোরে পড়ে রেকর্ড করো, `english/baseline/`-এ রাখো (বা কত সেকেন্ড লাগল, কোথায় আটকালে লেখো) → Day 15-এ উন্নতি মাপার জন্য
-  4. কলে নাম: "Dihan" না "Dee"? (`17-ASTRA` বলে Dee, বাকি সব Dihan)
-  5. App-এর ভেতরে AI roofer (Claude API, ~$১–৩/মাস) না free ChatGPT/Claude voice app? → default: free app
-  - উত্তর: _____
+(এখনো কিছু নেই)
 
 ---
 
 ## ✅ সম্পন্ন
 
 *প্রতিটা সম্পন্ন কাজ এখানে আসবে — তারিখ + এক লাইনের ফলাফল সহ। পুরোনো লগ হিসেবে রাখা হবে, মুছবে না।*
+
+- **2026-09-30** — **Sales English ৯০-দিনের প্ল্যান + app v1 চালু।** প্ল্যান: `20-SALES-ENGLISH-90-DAY-PLAN.md`। App (phone-এ খোলো, private link): **https://claude.ai/artifact/LaFdM11tryvytiYthFxydj** · source: `english/index.html`। ১২৫ লাইন, ১১ module + Never-say list (২২ pattern)। উত্তর যা ঠিক হলো: Android · ৩০ মিন · নাম "Dihan" · free ChatGPT/Claude voice app · baseline recording পরে। **Bayazid-এর নিজের আইডিয়া "দিনে ৩ শব্দ" → Words tab** (শব্দ লিখো → prompt copy → AI-র উত্তর paste → SRS-এ ঢোকে)। শব্দ এখানে INBOX-এও লিখে রাখা যাবে, পরের session-এ আমি deck-এ ঢোকাব। dihandigital.com এই environment থেকে blocked (proxy 403), তাই brand color নেওয়া যায়নি — hex দিলে বদলে দেব।
 
 - **2026-08-19** — INBOX.md সিস্টেম চালু করা হলো। CLAUDE.md এখন auto-routing করে — এজেন্টের নাম বলা লাগবে না।
 - **2026-08-20** — Fazio-র Master Lessons ২০২৬-০৮-১৪ ভার্সন distill করে `14-FAZIO-MASTER-LESSONS-2026-08-14.md`-এ সেভ। "What to Sell" ট্রান্সক্রিপ্ট merge। ৭টা আজই মানার নিয়ম + ৫টা action item। Claude share link fetch হয়নি (SPA — WebFetch পারে না) — Dihan-কে export/copy-paste option দেওয়া হয়েছে।

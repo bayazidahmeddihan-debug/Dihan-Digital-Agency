@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dihan Sales English</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;600&display=swap">
+<style>
+/* Layout: one-screen phone app, bottom tab bar, one task in view at a time. */
+:root{
+  --bg:#F3F5F8; --surface:#FFFFFF; --ink:#101827; --muted:#5C6675; --line:#DDE2EA;
+  --accent:#1447C9; --accent-ink:#FFFFFF; --signal:#E8A317; --good:#1B7F45; --bad:#B3261E;
+  --tint:#E9EFFB; --card-shadow:0 1px 2px rgba(16,24,39,.06),0 8px 24px -12px rgba(16,24,39,.18);
+  --display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --body:"IBM Plex Sans","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --bn:"Noto Sans Bengali","IBM Plex Sans",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0C1220; --surface:#151D2E; --ink:#E8ECF4; --muted:#98A3B6; --line:#26314A;
+  --accent:#6E97FF; --accent-ink:#0B1220; --signal:#F2B84B; --good:#4CC57C; --bad:#F0705F;
+  --tint:#1B2740; --card-shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -14px rgba(0,0,0,.7);
+  color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0C1220; --surface:#151D2E; --ink:#E8ECF4; --muted:#98A3B6; --line:#26314A;
+  --accent:#6E97FF; --accent-ink:#0B1220; --signal:#F2B84B; --good:#4CC57C; --bad:#F0705F;
+  --tint:#1B2740; --card-shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -14px rgba(0,0,0,.7);
+  color-scheme:dark }
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+textarea{min-height:120px;resize:vertical}
+.bn{font-family:var(--bn)}
+h1,h2,h3{margin:0;text-wrap:balance}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.display{font-family:var(--display);font-weight:700;line-height:1;letter-spacing:-.01em}
+.num{font-family:var(--display);font-weight:700;font-variant-numeric:tabular-nums}
+
+#app{height:100%;display:flex;flex-direction:column}
+main{flex:1;overflow-y:auto;padding:16px 16px 24px;-webkit-overflow-scrolling:touch}
+main>section{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+
+nav.tabs{display:flex;border-top:1px solid var(--line);background:var(--surface);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.tabs button{flex:1;padding:12px 4px 10px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border-top:2px solid transparent;margin-top:-1px}
+nav.tabs button[aria-selected="true"]{color:var(--accent);border-top-color:var(--accent)}
+
+.topline{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.topline .day{font-size:44px}
+.topline .phase{font-size:14px;color:var(--muted);font-weight:500}
+.streak{text-align:right}
+.streak .num{font-size:32px;color:var(--signal)}
+.streak small{display:block;font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--card-shadow)}
+.steps{display:flex;flex-direction:column;gap:10px}
+.step{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.step .k{font-family:var(--display);font-size:28px;font-weight:700;color:var(--muted);line-height:1}
+.step.done .k{color:var(--good)}
+.step h3{font-size:16px;font-weight:600}
+.step p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.step.done h3{color:var(--muted);text-decoration:line-through}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:12px 18px;font-weight:600;font-size:15px;min-height:46px;border:1px solid transparent;transition:transform .08s ease}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn.small{padding:8px 12px;min-height:36px;font-size:13px;border-radius:8px}
+.btn.wide{width:100%}
+.btn[disabled]{opacity:.45;cursor:default}
+
+.rules{display:grid;gap:8px}
+.rules li{display:grid;grid-template-columns:auto 1fr;gap:10px;font-size:14px}
+.rules li b{font-family:var(--display);font-size:18px;color:var(--accent);line-height:1.3}
+.rules{padding-left:0;list-style:none;margin:0}
+.rules .bn{color:var(--muted);font-size:13px}
+
+/* session */
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s ease}
+.sess-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+.flash{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 18px;box-shadow:var(--card-shadow);display:flex;flex-direction:column;gap:14px;min-height:280px}
+.flash .cue{font-size:17px;line-height:1.5}
+.flash .cue.q{font-size:20px;font-weight:500;font-style:italic}
+.flash .en{font-size:24px;line-height:1.35;font-weight:600;letter-spacing:-.005em}
+.flash .en.long{font-size:20px}
+.flash .meta{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:12px;color:var(--muted)}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.chip.box{color:var(--accent);border-color:var(--accent)}
+.move{background:var(--tint);border-radius:10px;padding:12px;font-size:14px}
+.move b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;font-family:var(--body)}
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.grades button{border:1px solid var(--line);border-radius:10px;padding:12px 4px;font-weight:600;font-size:14px;background:var(--surface)}
+.grades button small{display:block;font-weight:500;font-size:11px;color:var(--muted);margin-top:2px}
+.grades .again{color:var(--bad)} .grades .easy{color:var(--good)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1}
+.audio{display:flex;gap:8px;flex-wrap:wrap}
+.say{border:1px dashed var(--line);border-radius:10px;padding:10px 12px;font-size:14px;min-height:44px;color:var(--muted)}
+.say.hit{border-style:solid;border-color:var(--good);color:var(--ink)}
+.say.miss{border-style:solid;border-color:var(--signal);color:var(--ink)}
+.summary{text-align:center;display:flex;flex-direction:column;gap:10px;padding:30px 16px}
+.summary .num{font-size:72px;color:var(--accent);line-height:1}
+.summary p{margin:0;color:var(--muted)}
+
+/* script */
+.script{font-size:18px;line-height:1.6}
+.script h4{font-family:var(--display);font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:22px 0 6px}
+.script h4:first-child{margin-top:0}
+.script p{margin:0 0 12px}
+.script .dir{font-size:13px;color:var(--muted);font-style:italic}
+.clock{position:sticky;top:0;z-index:2;background:var(--bg);padding:6px 0 10px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.clock .num{font-size:44px;line-height:1}
+.clock.over .num{color:var(--bad)}
+
+/* deck */
+.mods{display:flex;flex-direction:column;gap:8px}
+.mod{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left}
+.mod h3{font-size:15px;font-weight:600}
+.mod p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+.mod .pct{font-family:var(--display);font-size:24px;font-weight:700;color:var(--muted)}
+.mod .pct.full{color:var(--good)}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:4px;text-align:left}
+.item .en{font-weight:600;font-size:16px}
+.item .bn{font-size:13px;color:var(--muted)}
+.item .st{font-size:11px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.never li{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.never{list-style:none;padding:0;margin:0}
+.never s{color:var(--bad);text-decoration-thickness:2px}
+.never .ok{color:var(--good);font-weight:600}
+.never .why{grid-column:1/-1;font-size:12px;color:var(--muted)}
+.back{color:var(--accent);font-weight:600;font-size:14px;padding:4px 0;text-align:left;align-self:flex-start}
+
+/* words */
+.field{display:grid;gap:6px}
+.field label{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+pre.prompt{white-space:pre-wrap;font:13px/1.5 var(--body);background:var(--tint);border-radius:10px;padding:12px;margin:0;max-height:220px;overflow:auto}
+.count{display:flex;align-items:baseline;gap:10px}
+.count .num{font-size:48px;line-height:1;color:var(--accent)}
+.count .num.full{color:var(--good)}
+
+/* progress */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat .num{font-size:34px;line-height:1;color:var(--ink)}
+.stat small{display:block;font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
+.days{display:grid;grid-template-columns:repeat(15,1fr);gap:4px}
+.days i{display:block;aspect-ratio:1;border-radius:3px;background:var(--line)}
+.days i.on{background:var(--accent)}
+.days i.today{outline:2px solid var(--signal);outline-offset:-2px}
+.ms{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.ms li{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;font-size:14px}
+.ms input{width:20px;height:20px;margin:2px 0 0}
+.ms .d{font-family:var(--display);font-size:14px;color:var(--muted);letter-spacing:.06em}
+.times{display:flex;gap:6px;align-items:flex-end;height:80px;border-bottom:1px solid var(--line)}
+.times i{flex:1;background:var(--accent);border-radius:3px 3px 0 0;min-width:6px;max-width:28px}
+.times i.over{background:var(--bad)}
+.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+.note{font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (min-width:700px){.days{grid-template-columns:repeat(30,1fr)}}
+</style>
+</head>
+<body>
+<div id="app">
+  <main id="main"></main>
+  <nav class="tabs" role="tablist" id="tabs">
+    <button role="tab" data-tab="today">Today</button>
+    <button role="tab" data-tab="deck">Deck</button>
+    <button role="tab" data-tab="words">Words</button>
+    <button role="tab" data-tab="progress">Progress</button>
+  </nav>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===================== DATA ===================== */
+const MODULES = [
+  {id:"m1", name:"Open & frame", bn:"শুরুর ৪০ সেকেন্ড", phase:1},
+  {id:"m2", name:"Discovery questions", bn:"প্রশ্নের সিঁড়ি", phase:1},
+  {id:"m3", name:"Listen & acknowledge", bn:"শোনা, label, mirror", phase:1},
+  {id:"m4", name:"Recovery & buying time", bn:"আটকে গেলে যা বলবে", phase:1},
+  {id:"m6", name:"Offer & price", bn:"দাম বলো, তারপর চুপ", phase:1},
+  {id:"m7", name:"Objections", bn:"তিন বাক্স: আসল? কাজ করবে? বাঁচব?", phase:1},
+  {id:"m5", name:"Pain articulation", bn:"ওদের ব্যথা ওদের চেয়ে ভালো বলা", phase:2},
+  {id:"m8", name:"Closes & next step", bn:"সিদ্ধান্ত চাও, তারপর চুপ", phase:2},
+  {id:"m9", name:"Payment & onboarding", bn:"লিংক পাঠাও, অনুমতি চেয়ো না", phase:2},
+  {id:"m10", name:"Numbers & roofing terms", bn:"সংখ্যা আর industry শব্দ", phase:1},
+  {id:"m12", name:"Call logistics", bn:"স্ক্রিন, আওয়াজ, সময়", phase:2},
+  {id:"mw", name:"My words", bn:"তোমার নিজের যোগ করা শব্দ", phase:0}
+];
+/* Card: m=module, cue=front (Bangla situation or the roofer's line), en=the line, bn=meaning, move=why, tag=mentor, box=1/2/3 for objections */
+const CARDS = [
+/* m1 Open & frame */
+{id:"m1-1",m:"m1",cue:"কল শুরু। ওর মাথায় সবচেয়ে খারাপ সন্দেহটা নিজে আগে বলো (accusation audit)।",en:"Kirk, before I say anything. You're probably thinking this is another marketing guy about to waste twenty minutes of your day. Fair?",bn:"কিছু বলার আগে বলি: তুমি হয়তো ভাবছো আমি আরেকটা marketing লোক, ২০ মিনিট নষ্ট করব। ঠিক?",move:"সন্দেহটা নাম দিয়ে দিলে অস্ত্র ভোঁতা হয়। ও হাসে বা 'yeah, kinda' বলে। প্রথম ৫ সেকেন্ডেই তুমি আলাদা।",tag:"Voss"},
+{id:"m1-2",m:"m1",cue:"Takeaway frame: ওকে বলো তুমি ওকে বাদও দিতে পারো।",en:"So let's make it fast. I'm going to ask you some questions. If I can't help you, I'll tell you, and you get your time back. Sound fair?",bn:"তাড়াতাড়ি করি। কিছু প্রশ্ন করব। সাহায্য করতে না পারলে বলে দেব, তোমার সময় ফেরত পাবে। ঠিক আছে?",move:"'If I can't help you, I'll tell you' এক লাইনে তুমি বিক্রেতা থেকে বাছাইকারী হয়ে গেলে।",tag:"Saad"},
+{id:"m1-3",m:"m1",cue:"ইংরেজির লাইন। ক্ষমা না, ঘোষণা।",en:"One more thing. English is my second language. So I talk slow, and I ask a lot of questions. If I go quiet, I'm thinking. Not lost.",bn:"আরেকটা কথা: ইংরেজি আমার দ্বিতীয় ভাষা। তাই ধীরে বলি, বেশি প্রশ্ন করি। চুপ থাকলে ভাবছি, হারিয়ে যাইনি।",move:"'Sorry' বা 'hope that's okay' বলবে না। এটা তথ্য, ক্ষমা না। শেষ লাইনটা তোমার প্রতিটা নীরবতাকে গভীরতা বানিয়ে দেয়।",tag:"Dihan rule"},
+{id:"m1-4",m:"m1",cue:"Booked call-এর প্রথম বাক্য, ও 'hello' বলার পর।",en:"Hey Wesley, thanks for the ten minutes. Is this still a good time?",bn:"দশ মিনিট দেওয়ার জন্য ধন্যবাদ। এখনো ঠিক সময়?",move:"Permission নাও। ও 'yes' বললে control তোমার। ছোট, উষ্ণ, professional।",tag:"Playbook"},
+{id:"m1-5",m:"m1",cue:"Screen share-এর প্রস্তাব, যাতে তুমি পড়তে পারো আর ও স্ক্রিন দেখে।",en:"I've got the Houston list open. If it's easier, I can share my screen and walk you through what I'd actually be sending.",bn:"Houston-এর লিস্ট খোলা আছে। সহজ হলে স্ক্রিন শেয়ার করে দেখাই কী পাঠাব।",move:"Screen share তোমার রক্ষাকবচ। ওর চোখ স্ক্রিনে, তোমার চোখ script-এ।",tag:"Playbook"},
+{id:"m1-6",m:"m1",cue:"Frame: এটা pitch না, ৫টা প্রশ্ন।",en:"This isn't a pitch. I've got five questions. If it makes sense, I'll tell you how it works. If it doesn't, I'll say so.",bn:"এটা pitch না। পাঁচটা প্রশ্ন। মানে হলে বলব কীভাবে চলে। না হলে সেটাও বলব।",move:"দুই দিকেই দরজা খোলা রাখলে ও defensive হয় না। Doctor posture।",tag:"Saad"},
+{id:"m1-7",m:"m1",cue:"তুমি কে, এক বাক্যে।",en:"I'm Dihan. I'm one person, and I book roof walks with facility managers for commercial roofers.",bn:"আমি Dihan। একা কাজ করি, commercial roofer-দের জন্য facility manager-এর সাথে roof walk বুক করি।",move:"লুকিও না। সহজ, সত্যি, ছোট। প্রতারক কখনো 'I'm one person' বলে না।",tag:"Fazio"},
+{id:"m1-8",m:"m1",cue:"Cold call-এর open, permission সহ।",en:"You don't know me, so I'll be quick, and you can tell me to hop off if it's not relevant. Sound fair?",bn:"আমাকে চেনো না, তাই তাড়াতাড়ি বলব। প্রাসঙ্গিক না হলে বলো, রেখে দেব। ঠিক?",move:"'tell me to hop off' = permission। চাপ কমে, control তোমার কাছে থাকে।",tag:"Hormozi"},
+
+/* m2 Discovery */
+{id:"m2-1",m:"m2",cue:"স্তর ১, পৃষ্ঠতল: এখন কাজ কীভাবে আসে?",en:"How does commercial work come in for you right now?",bn:"এখন commercial কাজ কীভাবে আসে?",move:"খোলা প্রশ্ন, 'how' দিয়ে। ও নিজের জগৎ নিয়ে বলবে। তুমি চুপ।",tag:"Miner"},
+{id:"m2-2",m:"m2",cue:"স্তর ১: steady না swing?",en:"Is that steady, or does it swing?",bn:"এটা কি নিয়মিত, না ওঠানামা করে?",move:"Binary প্রশ্ন, উত্তর দেওয়া সহজ। 'swing' বললে পরের স্তরে যাও।",tag:"Miner"},
+{id:"m2-3",m:"m2",cue:"স্তর ২, খরচ: swing করলে কত ধীর?",en:"When it swings, how slow does it get?",bn:"যখন ওঠানামা করে, কতটা কমে যায়?",move:"এখান থেকে ব্যথা শুরু। সংখ্যা চাও না, অনুভূতি চাও।",tag:"Miner"},
+{id:"m2-4",m:"m2",cue:"স্তর ২: crew-র খরচ (সবচেয়ে দামি প্রশ্ন)।",en:"What does that cost you? Not the jobs. The crew.",bn:"এতে তোমার কী যায়? কাজ না, ক্রু।",move:"'Not the jobs. The crew.' তিন শব্দে হিসাব থেকে ব্যথায়। ক্রু বসে থাকা = বেতন যাচ্ছে, আয় নেই। কেউ এই প্রশ্ন করে না।",tag:"Hormozi"},
+{id:"m2-5",m:"m2",cue:"স্তর ৩, ইতিহাস: আগে কাউকে টাকা দিয়েছে?",en:"Have you ever paid someone to fix this?",bn:"এটা ঠিক করতে কখনো কাউকে টাকা দিয়েছো?",move:"Competitor forensics শুরু। উত্তর যাই হোক, পরের প্রশ্ন 'How did that go?'",tag:"Saad"},
+{id:"m2-6",m:"m2",cue:"ও বলল 'we tried marketing before'। তর্ক না, চার শব্দ।",en:"How did that go?",bn:"সেটা কেমন গেল?",move:"তোমার সবচেয়ে দামি চার শব্দ। ও নিজেই আগের লোকের বিরুদ্ধে মামলা সাজাবে, তুমি আলাদা হয়ে যাবে।",tag:"Saad"},
+{id:"m2-7",m:"m2",cue:"স্তর ৩: কেন কাজ করেনি?",en:"Why do you think it didn't work?",bn:"তোমার মতে কেন কাজ করেনি?",move:"ও যা বলবে সেটাই তোমার অফারের 'difference' লাইন হবে। শোনো, লিখো।",tag:"Saad"},
+{id:"m2-8",m:"m2",cue:"স্তর ৪, পরিণতি: সবচেয়ে শক্তিশালী প্রশ্ন। তারপর চুপ।",en:"If this is exactly the same twelve months from now, is that fine? Or is that a problem?",bn:"বারো মাস পরেও যদি ঠিক এমনই থাকে, চলবে? নাকি সমস্যা?",move:"তুমি urgency বানাচ্ছো না, ওকে দিয়ে বলাচ্ছো। 'That's a problem' বললে ও নিজেই নিজের কাছে বিক্রি হয়ে গেল। এরপর কিছু বলবে না।",tag:"Miner"},
+{id:"m2-9",m:"m2",cue:"সিদ্ধান্ত কার? আগেই বের করো।",en:"Is this your call? Or is someone else in it?",bn:"সিদ্ধান্ত তোমার? নাকি আর কেউ আছে?",move:"পরে 'talk to my partner' শোনার চেয়ে এখনই জানো। Gate 2।",tag:"Saad"},
+{id:"m2-10",m:"m2",cue:"Timing: ঠিক করলে কত দ্রুত শুরু?",en:"If you decided this was worth doing, how fast could you start?",bn:"যদি মনে করো করা উচিত, কত দ্রুত শুরু করতে পারবে?",move:"'If you decided' শর্তসাপেক্ষ, চাপ নেই। উত্তরে timing আর intent দুটোই বেরোয়।",tag:"Saad"},
+{id:"m2-11",m:"m2",cue:"আটকে গেলে সোনালি প্রশ্ন।",en:"What would have to be true for this to be easy for you?",bn:"কী হলে এটা তোমার জন্য সহজ হতো?",move:"Calibrated 'what' প্রশ্ন। ও নিজেই শর্ত বলে দেয়, তুমি সেটা মেলাও।",tag:"Hormozi"},
+{id:"m2-12",m:"m2",cue:"প্রতিটা ছোট উত্তরের পর follow-up।",en:"Tell me more about that.",bn:"ওটা নিয়ে আরেকটু বলো।",move:"Childlike curiosity। জিততে না, বুঝতে এসেছ। একটা প্রশ্ন কখনো কথা শেষ করে না।",tag:"Voss"},
+{id:"m2-13",m:"m2",cue:"ও বলল referral-এ কাজ আসে। Polite challenge।",en:"How's that working out for you?",bn:"সেটা কেমন চলছে?",move:"Saad-এর সবচেয়ে দামি চার শব্দ। যেকোনো 'we're already covered'-এ কাজ করে। তর্ক না, প্রশ্ন।",tag:"Saad"},
+{id:"m2-14",m:"m2",cue:"Referral-এর দুর্বলতা বের করো, ওর মুখ দিয়ে।",en:"How far out does it book you? Do you know what March looks like?",bn:"কতদূর পর্যন্ত কাজ ঠিক আছে? মার্চ কেমন দেখাচ্ছে জানো?",move:"ও জানে না। ওই 'না জানা'-টাই ব্যথা। তুমি শুধু দেখালে।",tag:"Playbook"},
+
+/* m3 Listen & acknowledge */
+{id:"m3-1",m:"m3",cue:"ও কিছু বলল। তুমি শুনেছো, বোঝাও। (এক শব্দ)",en:"Got it.",bn:"বুঝেছি।",move:"মেন্টরদের transcript-এ ৪৮ বার। ছোট acknowledger, তারপর পরের প্রশ্ন। ব্যাখ্যা না।",tag:"Transcripts"},
+{id:"m3-2",m:"m3",cue:"Objection এলে প্রথম শব্দ। তর্ক না, একমত।",en:"That's fair.",bn:"ঠিকই বলেছো।",move:"সব objection-এর খোলা। আগে একমত হও, তারপর প্রশ্ন, তারপর মূলে যাও।",tag:"Saad"},
+{id:"m3-3",m:"m3",cue:"ও কঠিন প্রশ্ন করল, তুমি সেটাকে সম্মান দিচ্ছো।",en:"Yeah, I'd ask the same thing.",bn:"হ্যাঁ, আমিও এটাই জিজ্ঞেস করতাম।",move:"ওর সন্দেহকে বৈধ বানাও। Defensive শোনায় না, আত্মবিশ্বাসী শোনায়।",tag:"Hormozi"},
+{id:"m3-4",m:"m3",cue:"Mirror: ওর শেষ ২-৩ শব্দ প্রশ্ন করে ফেরত দাও। ও বলল 'We're pretty busy right now.'",en:"Pretty busy right now?",bn:"এখন খুব ব্যস্ত?",move:"Mirror করলে মানুষ আরো বলে। তোমার বাক্য বানাতে হয় না, ওর শব্দই ফেরত দিচ্ছো। Non-native-এর সেরা অস্ত্র।",tag:"Voss"},
+{id:"m3-5",m:"m3",cue:"Label: ওর অনুভূতির নাম দাও।",en:"It sounds like you've been burned before.",bn:"মনে হচ্ছে আগে কেউ তোমাকে ঠকিয়েছে।",move:"'It sounds like...' দিয়ে শুরু। ভুল হলেও ক্ষতি নেই, ও ঠিক করে দেবে, আর সেটাও তথ্য।",tag:"Voss"},
+{id:"m3-6",m:"m3",cue:"Label + check: ওর ব্যথা ওর ভাষায় ফেরত বলো, 'that's right' চাও।",en:"So it sounds like the work's fine when it's fine, but you can't plan around it. Am I hearing that right?",bn:"তাহলে কাজ থাকলে ঠিক আছে, কিন্তু প্ল্যান করা যায় না। ঠিক ধরেছি?",move:"লক্ষ্য 'That's right', 'You're right' না। 'You're right' মানে ও তোমাকে থামাতে চায়। 'That's right' মানে ভেতরটা ছুঁয়েছো।",tag:"Voss"},
+{id:"m3-7",m:"m3",cue:"ও কিছু বলল যেটা তুমি পুরোপুরি ধরতে পারোনি। গভীরে যাও।",en:"What do you mean by that?",bn:"ওটা বলতে কী বোঝাচ্ছো?",move:"Transcript-এ ২০ বার। জিজ্ঞেস করা দুর্বলতা না, control। ও ব্যাখ্যা করবে, তুমি সময় পাবে।",tag:"Transcripts"},
+{id:"m3-8",m:"m3",cue:"এক স্তর নিচে খোঁড়ো।",en:"Why is that?",bn:"কেন?",move:"দুই শব্দ। ও কারণ বলবে, আর কারণটাই আসল objection।",tag:"Transcripts"},
+{id:"m3-9",m:"m3",cue:"AAA: Acknowledge, তারপর অন্যদের সাথে associate করো।",en:"That's actually a smart question. Another roofer asked me the exact same thing this week.",bn:"ভালো প্রশ্ন। এই সপ্তাহে আরেকজন roofer ঠিক এটাই জিজ্ঞেস করেছে।",move:"Ego-তে আঘাত না দিয়ে কঠিন সত্য বলার কাঠামো। 'I'm not saying this to you, I'm telling you what I told them.'",tag:"Hormozi"},
+{id:"m3-10",m:"m3",cue:"ও থামল। ওকে আরো বলতে দাও, দুই শব্দ।",en:"Say more.",bn:"আরো বলো।",move:"জায়গা দাও। ৭০% ও বলবে, ৩০% তুমি। চুপ থাকাটাই কাজ।",tag:"Playbook"},
+{id:"m3-11",m:"m3",cue:"Check-in, Hormozi-র signature।",en:"Does that make sense?",bn:"বুঝেছো?",move:"Transcript-এ ৪৫ বার। প্রতিটা ব্যাখ্যার পরে, ছোট 'yes' নাও। ছোট yes জমলে বড় yes সহজ।",tag:"Hormozi"},
+{id:"m3-12",m:"m3",cue:"ও একমত হলো। এগোও।",en:"Makes sense. So here's what I'd do.",bn:"ঠিক। তাহলে আমি যা করতাম।",move:"'Makes sense' + 'here's what' = agree-then-move। Transition-এ সময় নষ্ট না।",tag:"Transcripts"},
+
+/* m4 Recovery & buying time */
+{id:"m4-1",m:"m4",cue:"ও দ্রুত বলল, তুমি ধরতে পারোনি। ক্ষমা না, অনুরোধ।",en:"Say that one more time?",bn:"আরেকবার বলবে?",move:"'Sorry, my English...' না। Native-রাও এটা বলে। ছোট, স্বাভাবিক, status ঠিক থাকে।",tag:"Recovery"},
+{id:"m4-2",m:"m4",cue:"তোমার উত্তর মাথায় আসছে না। সময় কেনো।",en:"Let me think about that for a second.",bn:"এক সেকেন্ড ভাবি।",move:"তুমি আগেই বলেছো 'if I go quiet, I'm thinking'। এই লাইন সেটার cash-in। থামো, শ্বাস নাও।",tag:"Recovery"},
+{id:"m4-3",m:"m4",cue:"ও অনেক কিছু বলল। গুছিয়ে নাও, আর সময়ও পাও।",en:"Let me make sure I've got this.",bn:"ঠিক বুঝেছি কিনা দেখি।",move:"এরপর ওর কথা ছোট করে ফেরত বলো। Label + সময় কেনা একসাথে।",tag:"Recovery"},
+{id:"m4-4",m:"m4",cue:"ও কঠিন প্রশ্ন করল, উত্তর তুমি জানো না। Blind guess না।",en:"Good question. Honestly, I can't give you a real number before I've seen your metro. Let me look, then I'll give you a straight answer.",bn:"ভালো প্রশ্ন। সত্যি বলতে তোমার এলাকা না দেখে আসল সংখ্যা দিতে পারব না। দেখে নিয়ে সোজা উত্তর দেব।",move:"Details = death। মেকানিকের মতো: গাড়ি lift-এ না তুলে কী খারাপ বলা যায় না।",tag:"Hormozi"},
+{id:"m4-5",m:"m4",cue:"তুমি একটা শব্দ ভুলে গেছো। বাক্যটা সহজ করে আবার বলো।",en:"Let me say that a simpler way.",bn:"সহজ করে বলি।",move:"ঠোকর খেলে থামো, এটা বলো, ছোট বাক্যে আবার বলো। ও এটাকে স্পষ্টতা হিসেবে দেখবে, ভুল হিসেবে না।",tag:"Recovery"},
+{id:"m4-6",m:"m4",cue:"ওর প্রশ্নের উত্তর দেওয়ার আগে ওর কারণ জানো।",en:"What makes you ask?",bn:"কেন জিজ্ঞেস করছো?",move:"Detail প্রশ্নের নিচে সবসময় একটা preference থাকে। কারণ জানলে ঠিক জিনিসটার উত্তর দাও।",tag:"Exactly What to Say"},
+{id:"m4-7",m:"m4",cue:"ও দুটো প্রশ্ন একসাথে করল। একটা নাও।",en:"Two things there. Let me take the first one.",bn:"দুটো বিষয়। প্রথমটা ধরি।",move:"একসাথে সব উত্তর দিতে গেলে জট পাকে। একটা করে, ধীরে।",tag:"Recovery"},
+{id:"m4-8",m:"m4",cue:"ও এমন কথা বলল যেটা তোমার script-এ নেই। Mirror করো, সময় নাও।",en:"Hm. Pay on closed contracts?",bn:"হুম। বন্ধ contract-এ টাকা?",move:"ওর শেষ ৩ শব্দ + প্রশ্নের সুর। ও ব্যাখ্যা করবে, তুমি ৫ সেকেন্ড পাবে, আর প্রায়ই ও নিজেই নরম হবে।",tag:"Voss"},
+{id:"m4-9",m:"m4",cue:"তুমি সংখ্যা ভুলে গেছো বা নিশ্চিত না। লিখিত-এ সরাও।",en:"I'll put that in writing today so you have the exact number in front of you.",bn:"আজই লিখে পাঠাব, যাতে সঠিক সংখ্যাটা তোমার সামনে থাকে।",move:"তোমার শক্তি লেখা। কলে যা কঠিন, লেখায় ঠিক করো। এটা দুর্বলতা না, professional।",tag:"Recovery"},
+{id:"m4-10",m:"m4",cue:"তুমি একটা ভুল কথা বলে ফেলেছো। ঠিক করো, ছোট করে।",en:"Actually, let me correct that.",bn:"আসলে, ওটা ঠিক করি।",move:"ভুল ঢাকতে যেয়ো না। এক লাইনে ঠিক করো, এগোও। মানুষ সততা মনে রাখে, ভুল না।",tag:"Recovery"},
+{id:"m4-11",m:"m4",cue:"চুপ থাকার পর আবার শুরু করার লাইন।",en:"Okay. Here's where I land on that.",bn:"আচ্ছা। আমার অবস্থান এটা।",move:"নীরবতা শেষ করার নিরাপদ দরজা। 'Okay' + থামা + বক্তব্য।",tag:"Recovery"},
+{id:"m4-12",m:"m4",cue:"ওর accent বা শব্দ বুঝতে পারছো না। স্পষ্ট চাও, দোষ নিজের ঘাড়ে না।",en:"The line cut out for a second. What was the last part?",bn:"লাইন এক সেকেন্ড কেটে গেল। শেষ অংশটা কী ছিল?",move:"Connection-কে দোষ দাও, নিজেকে না। সবাই এটা করে। Status থাকে।",tag:"Recovery"},
+{id:"m4-13",m:"m4",cue:"ও তোমার কথা কেটে দিল। শান্তভাবে ফেরত নাও।",en:"Let me finish that one thought, then it's all yours.",bn:"এই কথাটা শেষ করি, তারপর তোমার পালা।",move:"Interrupt-এ চুপ হয়ে যেয়ো না। এক লাইনে জায়গা ফেরত নাও, ভদ্রভাবে।",tag:"Recovery"},
+{id:"m4-14",m:"m4",cue:"তুমি বুঝতে পারছো না ও 'yes' বলল না 'maybe'। পরিষ্কার করো।",en:"Just so I'm clear, is that a yes, or a not yet?",bn:"পরিষ্কার হই: এটা হ্যাঁ, না এখনো না?",move:"Binary প্রশ্ন। অস্পষ্ট 'sounds good' থেকে সিদ্ধান্ত বের করো।",tag:"Recovery"},
+{id:"m4-15",m:"m4",cue:"ব্রেন ফ্রিজ। কিছুই মনে নেই। ওকে দিয়ে বলাও।",en:"Let me flip it. What's the biggest thing on your mind right now?",bn:"উল্টে দিই। এখন তোমার মাথায় সবচেয়ে বড় বিষয় কী?",move:"যে প্রশ্ন করে, সে control-এ। মনে না থাকলে প্রশ্ন করো। ও ৭০% বলবে, তুমি ফিরে আসবে।",tag:"Recovery"},
+{id:"m4-16",m:"m4",cue:"কল শেষ, তুমি কিছু ভুলে গেছো কিনা জানো না। শেষ লাইন।",en:"I'll put all of this in writing today. Anything you want me to include that we didn't cover?",bn:"আজই সব লিখে পাঠাব। এমন কিছু আছে যা আমরা বলিনি কিন্তু থাকা উচিত?",move:"কলে যা ভুলেছো, লেখায় ঠিক হবে। আর প্রশ্নে শেষ।",tag:"Playbook"},
+
+/* m6 Offer & price */
+{id:"m6-1",m:"m6",cue:"দাম বলার আগে ওর নিজের সংখ্যা বের করো (anchor)।",en:"Before I tell you what I charge, what does one commercial job cost you to land right now? Counting the time you spend chasing it.",bn:"দাম বলার আগে: এখন একটা commercial কাজ পেতে তোমার কত যায়? পেছনে ছোটার সময়সহ।",move:"ও যে সংখ্যা বলবে সেটাই anchor। $350 এখন ওর সংখ্যার পাশে বসবে, শূন্যে না।",tag:"Cialdini"},
+{id:"m6-2",m:"m6",cue:"অফারের শিরোনাম: ঝুঁকি হস্তান্তর।",en:"You don't pay me to try. You pay me when one of them shows up and shakes your hand.",bn:"চেষ্টার জন্য টাকা না। কেউ এসে হাত মেলালে তখন টাকা।",move:"অফার = ঝুঁকি কার ঘাড়ে। এই দুই বাক্যে ঝুঁকি তোমার ঘাড়ে, ওর না।",tag:"Fazio"},
+{id:"m6-3",m:"m6",cue:"$350 কী, এক বাক্যে।",en:"Three-fifty a month covers what I have to buy. Domains, inboxes, the data. That's my cost. Not my profit.",bn:"মাসে $350 আমার কেনাকাটা: domain, inbox, data। আমার খরচ, লাভ না।",move:"Pass-through framing। 'retainer' শব্দ কখনো না। 'That's my cost. Not my profit.' মনে রাখার মতো ছোট।",tag:"Fazio"},
+{id:"m6-4",m:"m6",cue:"$300 কী, এক বাক্যে।",en:"Three hundred when someone actually shows up. Nobody shows, you owe me nothing.",bn:"কেউ সত্যি এলে $300। কেউ না এলে কিছু না।",move:"'actually shows up' প্রতিবার বলো। Lead না, meeting না, show।",tag:"Fazio"},
+{id:"m6-5",m:"m6",cue:"Exclusivity, এক বাক্যে।",en:"One roofer per city. So I'm never handing your competitor the same meeting.",bn:"শহরে একজন roofer। তোমার competitor-কে একই meeting কখনো দিচ্ছি না।",move:"আসল scarcity, বানানো না। ছোট বলো, ব্যাখ্যা করো না।",tag:"Cialdini"},
+{id:"m6-6",m:"m6",cue:"দাম বলা শেষ। একটাই প্রশ্ন, তারপর চুপ।",en:"What's your reaction?",bn:"তোমার প্রতিক্রিয়া কী?",move:"'What do you think?' না। 'think' মাথাকে ডাকে, 'reaction' পেটকে। আর পেট সত্য বলে। তারপর দশ পর্যন্ত গোনো।",tag:"Playbook"},
+{id:"m6-7",m:"m6",cue:"পুরো অফার, ৩০ সেকেন্ডে।",en:"I put facility managers on your calendar. Flat roof, ten years or older, big enough to matter. Three-fifty a month for the tools. Three hundred when someone shows up. One roofer per city.",bn:"Facility manager তোমার ক্যালেন্ডারে। Flat roof, ১০ বছরের বেশি পুরনো, বড় building। $350/মাস tool-এর জন্য। $300 কেউ এলে। শহরে একজন।",move:"এটাই তোমার offer stack। ৫টা ছোট বাক্য। এরপর চুপ। প্রথম যে কথা বলবে সে হারবে।",tag:"Fazio"},
+{id:"m6-8",m:"m6",cue:"Pitch-এর transition, discovery থেকে।",en:"Based on what you told me, here's how I'd approach it.",bn:"তুমি যা বললে তার ভিত্তিতে, আমি এভাবে করতাম।",move:"'Based on what you told me' = pitch ওর কথায় বাঁধা। Generic শোনায় না।",tag:"Playbook"},
+{id:"m6-9",m:"m6",cue:"Promise: ও কী পাবে, ও কী করবে।",en:"You'd get survey appointments on your calendar. Facility manager confirmed, twenty thousand square feet plus, roof ten years or older. You show up and walk the roof. That's it.",bn:"তোমার ক্যালেন্ডারে survey appointment। FM নিশ্চিত, ২০ হাজার sqft+, ছাদ ১০ বছরের বেশি। তুমি গিয়ে ছাদ দেখবে। ব্যস।",move:"'That's it.' দিয়ে শেষ। ease বিক্রি করছো: ওর কাজ একটাই, হাজির হওয়া।",tag:"Hormozi"},
+{id:"m6-10",m:"m6",cue:"Pitch-এর পর soft close প্রশ্ন।",en:"Does that line up with the kind of work you want more of?",bn:"এটা কি সেই ধরনের কাজ যা তুমি আরো চাও?",move:"Yes/no না, ওর চাওয়ার সাথে মেলানো। 'yes' এলে close-এ যাও, 'sort of' এলে খোঁড়ো।",tag:"Playbook"},
+
+/* m7 Objections */
+{id:"m7-1",m:"m7",box:3,cue:"\"I only pay on closed contracts, not per meeting.\"",en:"That's fair. Can I be straight with you? If I got paid on closed contracts, I'd be betting on your close rate. And I've never watched you sell.",bn:"ঠিক আছে। সোজা বলি? বন্ধ contract-এ টাকা নিলে আমি তোমার close rate-এ বাজি ধরতাম। আর আমি কখনো তোমাকে বিক্রি করতে দেখিনি।",move:"বাক্স ৩ (বাঁচব?)। 'I've never watched you sell' এক লাইনে প্রমাণের বোঝা ওর দিকেও যায়। বেশিরভাগ হেসে মেনে নেয়। Kirk-এর objection, এক নম্বর killer।",tag:"Saad"},
+{id:"m7-2",m:"m7",box:3,cue:"(চালিয়ে যাও) closed-contract objection, দ্বিতীয় অংশ।",en:"So I charge for the part I control: getting them in front of you. You're already only paying for outcomes. Mine is a meeting that shows up. Yours is the contract. Does that sit okay with you?",bn:"তাই যেটা আমি control করি সেটার টাকা নিই: ওদের তোমার সামনে বসানো। তুমি এমনিতেই outcome-এর টাকা দিচ্ছো। আমারটা show-up meeting, তোমারটা contract। ঠিক আছে?",move:"Structure বদলাবে না। 'no' বললে ভদ্রভাবে ছাড়ো: 'Understood, and I appreciate you being straight. If that changes, you know where I am.'",tag:"Fazio"},
+{id:"m7-3",m:"m7",box:2,cue:"\"The real cost of that walk is $500 to $800 of my estimator's time, not your $300.\"",en:"You're right. Your estimator's time is the real cost. That's why I screen hard. I'd rather book you six real walks than fifteen warm bodies.",bn:"ঠিক। তোমার estimator-এর সময়ই আসল খরচ। এজন্যই কড়া বাছাই করি। ১৫টা যেমন-তেমন না, ৬টা আসল walk দিতে চাই।",move:"বাক্স ২ (কাজ করবে?)। দাম নিয়ে কথা না। বাছাই কত কড়া, সেটা বলো। 'six real walks vs fifteen warm bodies' মনে থাকার মতো।",tag:"Playbook"},
+{id:"m7-4",m:"m7",box:3,cue:"\"You're overseas. If you vanish, I can't do anything.\"",en:"Fair. So here's your worst case: one month, three-fifty. Meetings are only billed after they happen, and you can cancel by email any month.",bn:"ঠিক। তাহলে তোমার worst case: এক মাস, $350। Meeting-এর বিল হওয়ার পরে, আর যেকোনো মাসে ইমেইলে cancel।",move:"বাক্স ৩। অজানা ঝুঁকি বড় লাগে। একটা সংখ্যায় আটকে দাও: $350।",tag:"Playbook"},
+{id:"m7-5",m:"m7",box:1,cue:"\"No case studies? So I'm your guinea pig.\"",en:"Straight answer: no roofing case studies yet. You'd be early. That's exactly why I only get paid when a facility manager actually shows up. If I book you junk, I don't get paid.",bn:"সোজা উত্তর: roofing case study এখনো নেই। তুমি প্রথমদের একজন হবে। এজন্যই FM এলে তবেই টাকা। বাজে meeting দিলে আমি কিছু পাই না।",move:"বাক্স ১ (আসল?)। সত্যি মেনে নাও, তারপর দেখাও ঝুঁকি তোমার ঘাড়ে। ক্ষমার সুরে না, তথ্যের সুরে।",tag:"Fazio"},
+{id:"m7-6",m:"m7",box:1,cue:"\"Do you have case studies?\" (ছোট, শক্তিশালী সংস্করণ)",en:"No. Not one. I'm new at this. If you want somebody with ten years of logos on a wall, that's not me. And honestly, go find them. What I can do is take the risk off you completely.",bn:"না। একটাও না। আমি নতুন। দেয়ালে ১০ বছরের logo চাইলে সেটা আমি না। সত্যি বলতে, ওদের খোঁজো। আমি যা পারি: ঝুঁকিটা পুরো তোমার ঘাড় থেকে নামানো।",move:"'go find them' পুরো deck-এর সবচেয়ে শক্তিশালী লাইন। প্রতারক কখনো অন্যের কাছে পাঠায় না। চলে যেতে বললেই ও থাকতে চায়।",tag:"Saad"},
+{id:"m7-7",m:"m7",box:3,cue:"\"My last marketing guy took my money and disappeared.\"",en:"I hear that a lot, and it's usually the same shape. Money up front, some reports, no jobs. Here the only upfront piece is three-fifty for the tools. The real money, the three hundred, only moves after a meeting has already happened.",bn:"এটা অনেক শুনি, আর গল্পটা একই: আগে টাকা, কিছু রিপোর্ট, কাজ নেই। এখানে আগে শুধু $350 tool-এর। আসল টাকা $300, সেটা meeting হওয়ার পরে।",move:"বাক্স ৩। পার্থক্য প্রতিশ্রুতিতে না, কাঠামোতে। 'structural, not a promise'।",tag:"Playbook"},
+{id:"m7-8",m:"m7",box:3,cue:"\"$350 before you book me anything? That's the SEO retainer trap again.\"",en:"It's not a retainer. It's the domains, inboxes and lead data, bought in your name. I don't make a dollar on the three-fifty. I only make money when a facility manager sits down with you.",bn:"এটা retainer না। তোমার নামে কেনা domain, inbox, data। $350-এ আমার এক ডলারও লাভ নেই। FM তোমার সাথে বসলে তবেই আমার আয়।",move:"বাক্স ৩। 'retainer' শব্দটা ওর, তুমি সেটা নামিয়ে 'tools' বসাও। Invoice দেখানোর প্রস্তাব দিতে পারো।",tag:"Fazio"},
+{id:"m7-9",m:"m7",box:2,cue:"\"Half these 'facility managers' can't spend a dime.\"",en:"Fair, a title isn't a budget. Before it goes on your calendar, I confirm they control the maintenance budget and have a roof problem they're looking at. If they don't, it's not billed. What's your own bar?",bn:"ঠিক, পদবি মানে বাজেট না। ক্যালেন্ডারে ওঠার আগে নিশ্চিত করি ওরা maintenance budget control করে আর ছাদের সমস্যা দেখছে। না হলে বিল না। তোমার নিজের শর্ত কী?",move:"বাক্স ২। মানদণ্ড ওকে লিখতে দাও। নিজে বানানো শর্ত নিয়ে পরে ঝগড়া করা যায় না।",tag:"Cialdini"},
+{id:"m7-10",m:"m7",box:2,cue:"\"How do I know the meetings are any good?\"",en:"You decide that. Not me. In writing, before we start. Doesn't match? Doesn't count. You don't pay. What would you add?",bn:"সেটা তুমি ঠিক করবে, আমি না। শুরুর আগে, লিখিতভাবে। না মিললে গোনা হবে না, টাকাও না। তুমি কী যোগ করবে?",move:"বাক্স ২। ছোট বাক্য, একটার পর একটা। শেষ প্রশ্নটা বাদ দেবে না।",tag:"Playbook"},
+{id:"m7-11",m:"m7",box:2,cue:"\"We get all our work from referrals.\"",en:"Good. That's the best work there is. Great margins, zero control. You can't turn it up in the month you need it. I'm not replacing that. I'm the thing you switch on when March looks empty.",bn:"ভালো। ওটাই সেরা কাজ। দারুণ margin, শূন্য control। যে মাসে দরকার সে মাসে বাড়ানো যায় না। আমি ওটার বদলে না। মার্চ খালি দেখালে যেটা চালু করো, আমি সেটা।",move:"Referral বাদ দিতে বলবে না। 'Great margins, zero control' চার শব্দ ও নিজে বারবার বলবে। ভালো reframe মানুষ নিজের মুখে বলে।",tag:"Playbook"},
+{id:"m7-12",m:"m7",box:2,cue:"\"We tried lead gen before. Didn't work.\"",en:"Yeah. Most guys I talk to have that scar. Who was it, Angi? Google? Those sell the same lead to five roofers. Two things are different here. One roofer per city. And you pay when someone shows up, not per lead. I'm not asking you to trust me. I'm asking you to watch what I do.",bn:"হ্যাঁ। যাদের সাথে কথা বলি, বেশিরভাগের এই দাগ আছে। কে ছিল, Angi? Google? ওরা একই lead পাঁচজনকে বেচে। এখানে দুটো আলাদা: শহরে একজন, আর show হলে টাকা। বিশ্বাস চাইছি না। দেখতে বলছি।",move:"শেষ দুই লাইন সবচেয়ে গুরুত্বপূর্ণ। বিশ্বাস চাওয়াই সবচেয়ে বড় ভুল, ওর তোমাকে বিশ্বাস করার কারণ নেই। পর্যবেক্ষণ চাও, সেটা ও দিতে পারে।",tag:"Saad"},
+{id:"m7-13",m:"m7",box:2,cue:"\"It's too expensive.\"",en:"Compared to what?",bn:"কিসের তুলনায়?",move:"দুই শব্দ, তারপর চুপ। ওর উত্তরই আসল তথ্য। তোমার দাম রক্ষা করছো না, আসল objection খুঁড়ছো।",tag:"Saad"},
+{id:"m7-14",m:"m7",box:2,cue:"(চালিয়ে যাও) 'too expensive'-এর পরে, ওর সংখ্যা বের করো।",en:"If I put four facility managers in front of you next month, and one turned into a job, what's that job worth? Right. So the three-fifty isn't really the question. The question is whether you believe the meetings show up. That's the real one, isn't it?",bn:"পরের মাসে চারজন FM তোমার সামনে বসালাম, একটা কাজ হলো, সেটা কত টাকার? ঠিক। তাহলে $350 আসল প্রশ্ন না। প্রশ্ন হলো তুমি বিশ্বাস করো কিনা meeting show করবে। ওটাই আসল, তাই না?",move:"দাম থেকে বিশ্বাসে সরালে। এখন তুমি ঠিক জিনিসটা নিয়ে কথা বলছো।",tag:"Saad"},
+{id:"m7-15",m:"m7",box:3,cue:"\"Let me think about it.\"",en:"Sure. Usually when someone says that, it's one of three things. Either the money doesn't work. Or you don't believe the meetings will show up. Or you just don't want to tell me no to my face. Which one? Any of them is fine.",bn:"অবশ্যই। সাধারণত এটা তিনটার একটা: টাকা মিলছে না, meeting show করবে বিশ্বাস হচ্ছে না, বা মুখের উপর না বলতে চাচ্ছো না। কোনটা? যেটাই হোক ঠিক আছে।",move:"তিনটা অপশন দিলে উত্তর সহজ। হালকা হাসি, তারপর চুপ। আসল objection বেরিয়ে আসবে।",tag:"Saad"},
+{id:"m7-16",m:"m7",box:3,cue:"\"I need to talk to my partner.\"",en:"Makes sense. What's he going to say? And what's his biggest worry going to be?",bn:"ঠিক আছে। সে কী বলবে? আর তার সবচেয়ে বড় চিন্তা কী হবে?",move:"Partner-এর objection এখনই সামলাও। পরে বলতে পারো: 'Sounds like you want backup, not permission.' প্রায়ই ও বলে 'honestly it's my call.'",tag:"Hormozi"},
+{id:"m7-17",m:"m7",box:2,cue:"\"I'm too busy right now.\"",en:"Everybody is. That's kind of the point. Nobody prospects when they're busy. So the quiet months always land three months after the busy ones. You don't manage any of this, by the way. I write it, I send it, I answer everything. You show up to a roof walk. Does that change anything?",bn:"সবাই ব্যস্ত। ওটাই কথা। ব্যস্ত থাকলে কেউ prospect করে না, তাই ফাঁকা মাস আসে ব্যস্ত মাসের তিন মাস পরে। আর এটা তোমাকে চালাতে হয় না। আমি লিখি, পাঠাই, উত্তর দিই। তুমি roof walk-এ যাও। এতে কিছু বদলায়?",move:"'Busy is the trap' reframe + ease। শেষে প্রশ্ন।",tag:"Playbook"},
+{id:"m7-18",m:"m7",box:2,cue:"\"Will you sell the same meetings to my competitors?\"",en:"No. One roofer per city. In writing.",bn:"না। শহরে একজন। লিখিতভাবে।",move:"এখানেই থামবে। ব্যাখ্যা করবে না। ছোট উত্তর = দৃঢ় উত্তর। ব্যাখ্যা যোগ করলে সন্দেহ বাড়ে।",tag:"Playbook"},
+{id:"m7-19",m:"m7",box:1,cue:"\"Sounds too good. What's the catch?\"",en:"There is a catch, so let me say it first. I'm new, I'm one person, and I'm overseas. You're betting on someone unproven. What I did is make that bet cost you one month, three-fifty, at most.",bn:"Catch আছে, আমি আগে বলি। আমি নতুন, একা, বিদেশে। তুমি অপ্রমাণিত কারো উপর বাজি ধরছো। আমি সেই বাজির দাম সর্বোচ্চ এক মাস, $350 করে দিয়েছি।",move:"বাক্স ১। Catch নিজে আগে বলে দিলে ওটা আর catch থাকে না।",tag:"Playbook"},
+{id:"m7-20",m:"m7",box:3,cue:"\"Can you do it cheaper?\" প্রথমে আলাদা করো, দাম নিয়ে উত্তর না।",en:"Put the price aside for a second. Other than that, is there anything else stopping you from doing this?",bn:"দামটা এক সেকেন্ড সরিয়ে রাখো। এছাড়া আর কিছু কি তোমাকে আটকাচ্ছে?",move:"Isolation। আরো কিছু থাকলে দাম আসল সমস্যা না। 'না, শুধু দাম' হলে: 'If the price worked, would you start today?' হ্যাঁ না বললে ছাড়ের প্রশ্নই নেই।",tag:"Saad"},
+{id:"m7-21",m:"m7",box:3,cue:"(চালিয়ে যাও) ছাড় চাইছে, তুমি দাম ধরে রাখছো।",en:"Honestly? Three-fifty barely covers what I buy. I'd rather show you it works than cut it and do a worse job.",bn:"সত্যি? $350-এ আমার কেনাকাটাই কোনোমতে ওঠে। দাম কেটে খারাপ কাজ করার চেয়ে দেখাতে চাই এটা কাজ করে।",move:"Ironclad: ছাড় নেই। একবার কমালে ও ভাববে সব negotiable, আর অন্যদের বলে দেবে।",tag:"Hormozi"},
+{id:"m7-22",m:"m7",box:1,cue:"\"How did you get my email? Take me off your list.\"",en:"Totally. I'll take you off right now. Nobody from my side will contact you again. Before I go, can I ask you one thing?",bn:"অবশ্যই। এখনই বাদ দিচ্ছি। আমার দিক থেকে আর কেউ যোগাযোগ করবে না। যাওয়ার আগে একটা প্রশ্ন করতে পারি?",move:"Defend করবে না। ১০০% একমত, লড়াই শেষ। তারপর একটা প্রশ্ন। অর্ধেক সময় ও কথা বলতে রাজি হয়।",tag:"Saad"},
+{id:"m7-23",m:"m7",box:3,cue:"ও বলল বাজেট কম। Access না allocation, বের করো।",en:"Last thing before I go. Is the money not there right now? Or is it there, and you just don't want to put it here?",bn:"যাওয়ার আগে শেষ কথা। টাকাটা কি এখন নেই? নাকি আছে, শুধু এখানে দিতে চাচ্ছো না?",move:"'টাকাই নেই' = ছেড়ে দাও। 'আছে কিন্তু...' = ভালো লিড, বিশ্বাসের সমস্যা, খোঁড়ো।",tag:"Saad"},
+{id:"m7-24",m:"m7",box:1,cue:"ও আসলে ফিট না (residential)। বাদ দাও, সম্মানের সাথে।",en:"Can I be honest? I don't think this is right for you. You're mostly residential, and I only work the commercial side. I'd be taking your money for something I can't do well. If that changes, my door's open.",bn:"সত্যি বলি? এটা তোমার জন্য ঠিক না। তুমি মূলত residential, আমি শুধু commercial। যা ভালো পারি না তার টাকা নিতাম। বদলালে দরজা খোলা।",move:"এটা বলতে পারা মানে তুমি মুক্ত। যাকে বাদ দাও সে প্রায়ই থাকতে চায়।",tag:"Saad"},
+{id:"m7-25",m:"m7",box:1,cue:"\"You won't even get on a call? That's a red flag.\"",en:"Happy to. Ten minutes, whenever works for you. I default to writing because most guys would rather read it than sit on a call. But that's your call, not mine. Thursday morning or afternoon?",bn:"অবশ্যই। দশ মিনিট, তোমার সুবিধামতো। আমি লেখায় থাকি কারণ বেশিরভাগ লোক কলের চেয়ে পড়তে চায়। কিন্তু সেটা তোমার সিদ্ধান্ত। বৃহস্পতিবার সকাল না বিকাল?",move:"কল চাওয়া = কিনতে চাওয়া। প্রত্যাখ্যান করলে ডিল মরে। Binary সময় দাও।",tag:"Fazio"},
+
+/* m5 Pain articulation */
+{id:"m5-1",m:"m5",cue:"অনুমতি নাও, তারপর ওর ব্যথা বলো।",en:"Can I tell you what I hear from most guys in your spot?",bn:"তোমার জায়গায় থাকা বেশিরভাগ লোকের কাছে যা শুনি, বলি?",move:"'most guys in your spot' বলছো, 'you' না। Ego-তে লাগে না, কিন্তু ও নিজেকে চিনে ফেলে।",tag:"Hormozi"},
+{id:"m5-2",m:"m5",cue:"ব্যথাটা, ওর চেয়ে ভালো ভাষায়।",en:"It's not the slow month that gets to them. It's watching a crew they spent years training sit in the yard, while payroll still goes out. And not knowing if next month is any different.",bn:"ধীর মাসটা ওদের কষ্ট দেয় না। কষ্ট দেয় বছরের পর বছর ধরে তৈরি করা ক্রু ইয়ার্ডে বসে থাকা, আর বেতন চলে যাওয়া। আর না জানা পরের মাস আলাদা হবে কিনা।",move:"Hormozi: ওর সমস্যা ওর চেয়ে ভালো বললে ও বিশ্বাস করে তুমি সমাধান করতে পারো। থামো। তারপর: 'Is that close? Or am I off?'",tag:"Hormozi"},
+{id:"m5-3",m:"m5",cue:"ব্যথা বলার পর check।",en:"Is that close? Or am I off?",bn:"কাছাকাছি? নাকি ভুল বললাম?",move:"লক্ষ্য 'That's right.' ভুল হলে ও ঠিক করে দেবে, সেটাও সোনা।",tag:"Voss"},
+{id:"m5-4",m:"m5",cue:"ও referral-নির্ভর।",en:"Referral work is the best work there is. Great margins. Zero control. You can't turn it up in the month you need it.",bn:"Referral-এর কাজই সেরা। দারুণ margin। শূন্য control। দরকারের মাসে বাড়ানো যায় না।",move:"তিনটা ছোট বাক্য, একটা সত্য। ও মাথা নাড়বে।",tag:"Hormozi"},
+{id:"m5-5",m:"m5",cue:"ও আগে পুড়ে গেছে।",en:"The worst part isn't the money you lost. It's that now you don't trust anyone who calls. Including the one guy who could actually help.",bn:"সবচেয়ে খারাপ অংশ হারানো টাকা না। এখন যে-ই ফোন করে তাকে বিশ্বাস করো না। এমনকি যে সত্যি সাহায্য করতে পারত, তাকেও।",move:"ওর অবিশ্বাসকে নাম দিলে সেটা তোমার বিরুদ্ধে কাজ করা বন্ধ করে।",tag:"Hormozi"},
+{id:"m5-6",m:"m5",cue:"ও খুব ব্যস্ত।",en:"Busy is the trap. Nobody prospects when they're busy. So the quiet months are always three months after the busy ones. Every time.",bn:"ব্যস্ততাই ফাঁদ। ব্যস্ত থাকলে কেউ prospect করে না। তাই ফাঁকা মাস আসে ব্যস্ত মাসের তিন মাস পরে। প্রতিবার।",move:"'Every time.' দুই শব্দে শেষ। কোনো ব্যাখ্যা না।",tag:"Hormozi"},
+
+/* m8 Closes */
+{id:"m8-1",m:"m8",cue:"সরল close। তারপর চুপ।",en:"So, do you want to run it?",bn:"তাহলে, চালাবে?",move:"ছোট প্রশ্ন = আত্মবিশ্বাসী প্রশ্ন। প্রথম যে কথা বলবে, সে হারবে।",tag:"Playbook"},
+{id:"m8-2",m:"m8",cue:"Takeaway close, ও দোটানায়।",en:"Let me be straight. I take one roofer per city, and I'd rather leave Phoenix open than fill it with someone who's half in. So tell me honestly. Do you want this? Or should I keep looking?",bn:"সোজা বলি। শহরে একজন নিই, আর অর্ধেক-মনে থাকা কাউকে দিয়ে Phoenix ভরার চেয়ে খালি রাখব। সত্যি বলো: এটা চাও? নাকি আমি খুঁজতে থাকব?",move:"Scarcity আসল (এক metro-তে একজন), তাই দ্বিধা কোরো না। ও তোমাকে chase করবে।",tag:"Klaff"},
+{id:"m8-3",m:"m8",cue:"Best case / worst case।",en:"Let's zoom out. Worst case, you pay three-fifty, nothing lands, you cancel. You're out one month and you know fast. Best case, you stop wondering what March looks like. Which one do you want to find out?",bn:"একটু দূর থেকে দেখি। Worst case: $350 দিলে, কিছু হলো না, cancel করলে। এক মাস গেল, দ্রুত জানলে। Best case: মার্চ নিয়ে ভাবা বন্ধ। কোনটা জানতে চাও?",move:"দুটো পথ, দুটোই ছোট, শেষে প্রশ্ন।",tag:"Hormozi"},
+{id:"m8-4",m:"m8",cue:"১ থেকে ১০। ও বলল 'six'। কখনো 'why not ten?' না।",en:"Six. Why not one?",bn:"ছয়। এক কেন না?",move:"'Why not ten' জিজ্ঞেস করলে ও আপত্তির তালিকা দেবে। 'Why not one' জিজ্ঞেস করলে ও যা পছন্দ হয়েছে বলবে, নিজেকে নিজে বিক্রি করবে। তারপর: 'What gets it to a ten?'",tag:"Hormozi"},
+{id:"m8-5",m:"m8",cue:"ও 'yes' বলল। থামো। শুধু পরের ধাপ।",en:"Good. Here's what happens next. I'll send you a short form today. Your service area, what jobs you take, what you won't. You fill it, I get the domains up. Sending starts in two weeks.",bn:"ভালো। এরপর যা হবে: আজ একটা ছোট form পাঠাব। তোমার এলাকা, কোন কাজ নাও, কোনটা না। তুমি ভরলে আমি domain তুলি। দুই সপ্তাহে sending শুরু।",move:"সবচেয়ে দামি ভুল: yes শোনার পরেও বিক্রি করা। yes = মুখ বন্ধ, পরের ধাপ, শেষ।",tag:"Hormozi"},
+{id:"m8-6",m:"m8",cue:"সিদ্ধান্ত হয়নি। পরের কল বুক করো, তারিখ+সময়+উদ্দেশ্য।",en:"You said a couple of days. Thursday, two o'clock, and on Thursday we decide. Yes or no. Both are fine. Does that work?",bn:"তুমি বললে দুই দিন। বৃহস্পতিবার দুটো, আর বৃহস্পতিবার সিদ্ধান্ত। হ্যাঁ বা না, দুটোই ঠিক। চলবে?",move:"'I'll follow up' বলে কখনো ছাড়বে না। 'কথা বলি' না, 'সিদ্ধান্ত নেব'।",tag:"Saad"},
+{id:"m8-7",m:"m8",cue:"Handoff, bamfam: পরের ধাপ + কবে + কী পাঠাবে।",en:"Today I'll send you a short Loom and the actual list for your metro, plus the agreement. You reply START, and we kick off this week. Sound good?",bn:"আজ একটা ছোট Loom, তোমার এলাকার আসল list, আর agreement পাঠাব। তুমি START লিখলে এই সপ্তাহেই শুরু। ঠিক?",move:"Book a meeting from a meeting। 'good luck, I'll email you' কখনো না।",tag:"Playbook"},
+{id:"m8-8",m:"m8",cue:"ও 'sounds good' বলল কিন্তু commit করেনি। Binary বানাও।",en:"Two options. We start with the agreement today, or I check back Thursday. Which one?",bn:"দুটো অপশন। আজ agreement দিয়ে শুরু, নাকি বৃহস্পতিবার আবার কথা। কোনটা?",move:"'Which one?' transcript-এ ২৬ বার। খোলা প্রশ্ন ওকে ভাবতে বাধ্য করে, ভাবলে defer করে, defer করলে মরে।",tag:"Transcripts"},
+
+/* m9 Payment */
+{id:"m9-1",m:"m9",cue:"টাকা চাওয়া। অনুমতি না, লিংক।",en:"Payment link is below. Card, in US dollars, takes thirty seconds. Once it clears, I buy your inboxes and we go live in a few days.",bn:"নিচে payment link। কার্ড, USD, ৩০ সেকেন্ড। clear হলে তোমার inbox কিনি, কয়েক দিনে live।",move:"দাম বলে থামো। লিংক পাঠাও, 'is it okay if' না। টাকা clear হওয়ার আগে একটাও inbox না।",tag:"Fazio"},
+{id:"m9-2",m:"m9",cue:"\"Can I pay after the first meeting?\"",en:"Meetings already work that way, billed only after they happen. The three-fifty is different. I have to buy your inboxes before a single email goes out. That part has to come first.",bn:"Meeting এমনিতেই পরে বিল হয়। $350 আলাদা। একটা ইমেইল যাওয়ার আগেই তোমার inbox কিনতে হয়। ওটা আগে লাগবেই।",move:"যন্ত্রপাতির টাকা আগে, কারণ বলো। Structure বদলাবে না।",tag:"Playbook"},
+{id:"m9-3",m:"m9",cue:"\"Send me an invoice, we'll do net-30.\"",en:"I can send the invoice today. The domains and inboxes get bought the day it clears, so net-thirty just moves your start date out thirty days. Card gets you live this week. Your call.",bn:"আজই invoice পাঠাতে পারি। যেদিন clear হবে সেদিন domain, inbox কেনা হবে, তাই net-30 মানে শুরু ৩০ দিন পেছাল। কার্ডে এই সপ্তাহেই live। তোমার সিদ্ধান্ত।",move:"না বলছো না, পরিণতি দেখাচ্ছো। সিদ্ধান্ত ওর।",tag:"Playbook"},
+{id:"m9-4",m:"m9",cue:"Payment হলো। এক লাইন, উষ্ণ।",en:"Got it, it just came through. Thanks. I'm on your inboxes today.",bn:"পেয়েছি, এইমাত্র এলো। ধন্যবাদ। আজই তোমার inbox নিয়ে বসছি।",move:"ছোট। তারপর কাজ। বেশি ধন্যবাদ দিলে ছোট শোনায়।",tag:"Playbook"},
+{id:"m9-5",m:"m9",cue:"Onboarding-এ যা লাগবে, এক বাক্যে।",en:"Two things and we're moving. The one-page agreement, and the ZIP codes you cover, so I don't book you ninety miles out.",bn:"দুটো জিনিস, তারপরই চলছি। এক পাতার agreement, আর তোমার ZIP code-গুলো, যাতে ৯০ মাইল দূরে বুক না করি।",move:"'so I don't book you ninety miles out' একটা কারণ, ছোট, ওর স্বার্থে।",tag:"Playbook"},
+{id:"m9-6",m:"m9",cue:"কার্ড decline হলো।",en:"No problem, that happens. Try it once more, or I can send the link to a different email. Which is easier?",bn:"সমস্যা নেই, হয় এমন। আরেকবার চেষ্টা করো, বা অন্য ইমেইলে লিংক পাঠাই। কোনটা সহজ?",move:"অস্বস্তি বানাবে না। Binary অপশন, এগোও।",tag:"Playbook"},
+
+/* m10 Numbers & terms */
+{id:"m10-1",m:"m10",cue:"$350 কীভাবে বলে (native)।",en:"three-fifty a month",bn:"$350/মাস। 'three hundred and fifty dollars per month' না।",move:"Native-রা টাকা ছোট করে বলে। 'three-fifty', 'three hundred', 'twenty-K'।",tag:"Numbers"},
+{id:"m10-2",m:"m10",cue:"$300 per meeting।",en:"three hundred a meeting, only when they show",bn:"$300 প্রতি meeting, show হলে।",move:"'a meeting' = 'per meeting'-এর natural রূপ। 'only when they show' সবসময় সাথে।",tag:"Numbers"},
+{id:"m10-3",m:"m10",cue:"20,000 sq ft।",en:"twenty thousand square feet, twenty-K and up",bn:"২০ হাজার বর্গফুট। 'twenty-K' চলতি ভাষা।",move:"'square feet', 'square foot' না (plural)। Roofer-রা 'twenty-K' বলে।",tag:"Numbers"},
+{id:"m10-4",m:"m10",cue:"Roof-এর বয়স।",en:"ten years or older",bn:"১০ বছর বা তার বেশি পুরনো।",move:"'ten plus years' লেখায়, 'ten years or older' মুখে।",tag:"Numbers"},
+{id:"m10-5",m:"m10",cue:"TPO, EPDM কীভাবে উচ্চারণ।",en:"T-P-O and E-P-D-M, single-ply, low-slope",bn:"অক্ষর ধরে ধরে: টি-পি-ও, ই-পি-ডি-এম। Single-ply membrane, low-slope roof।",move:"Insider ভাষা। এটা ঠিক বললে ৩০ সেকেন্ডে marketer না, industry লোক শোনাবে।",tag:"Terms"},
+{id:"m10-6",m:"m10",cue:"Survey deliverable-এর নাম।",en:"a roof condition survey, not a free estimate",bn:"Roof condition survey। 'free estimate' না, ওটা residential শোনায়।",move:"'Free estimate' বললে credibility শেষ। 'condition survey' industry-specific।",tag:"Terms"},
+{id:"m10-7",m:"m10",cue:"Buyer-এর title।",en:"facility manager, property manager",bn:"Facility manager / property manager। 'decision maker' না।",move:"সঠিক title বলো। Generic শব্দ = generic লোক।",tag:"Terms"},
+{id:"m10-8",m:"m10",cue:"Maintenance budget vs replacement বাজেট।",en:"maintenance budget, not replacement bids. OPEX, not CapEx.",bn:"Maintenance budget (OPEX, সহজে approve হয়), replacement bid (CapEx, কমিটি লাগে) না।",move:"Roofer জানে replacement bid = ৫ জনের দর যুদ্ধ। Maintenance budget = বেশি margin। তুমি জানো দেখাও।",tag:"Terms"},
+{id:"m10-9",m:"m10",cue:"Flashing, ponding।",en:"Around year twelve to fifteen, EPDM starts pulling away at the flashings. Ponding speeds it up.",bn:"১২-১৫ বছরে EPDM flashing থেকে ছাড়তে শুরু করে। জমা পানি সেটা দ্রুত করে।",move:"Email 3-এর লাইন। মুখে বলতে পারলে তুমি technical proof।",tag:"Terms"},
+{id:"m10-10",m:"m10",cue:"Show rate, no-show।",en:"No-shows don't count. You're never billed for a no-show.",bn:"না এলে গোনা হয় না। No-show-এর বিল কখনো না।",move:"'no-show' এক শব্দ, hyphen-এ। বারবার বলো।",tag:"Terms"},
+
+/* m12 Logistics */
+{id:"m12-1",m:"m12",cue:"কল শুরু, আওয়াজ check।",en:"Can you hear me okay?",bn:"আমাকে ঠিকমতো শুনতে পাচ্ছো?",move:"প্রথম ৩ সেকেন্ড। ছোট, স্বাভাবিক।",tag:"Logistics"},
+{id:"m12-2",m:"m12",cue:"ওর আওয়াজ কাটছে।",en:"You're breaking up a bit. Can you say that again?",bn:"তোমার আওয়াজ কাটছে। আবার বলবে?",move:"Connection-কে দোষ দাও। নিজেকে না।",tag:"Logistics"},
+{id:"m12-3",m:"m12",cue:"Screen share শুরু।",en:"Let me share my screen. Give me one second.",bn:"স্ক্রিন শেয়ার করি। এক সেকেন্ড।",move:"'Give me one second' সময় কেনার সবচেয়ে সহজ লাইন।",tag:"Logistics"},
+{id:"m12-4",m:"m12",cue:"ও কি স্ক্রিন দেখতে পাচ্ছে?",en:"Are you seeing the list on your end?",bn:"তোমার দিকে list দেখা যাচ্ছে?",move:"'on your end' native phrase।",tag:"Logistics"},
+{id:"m12-5",m:"m12",cue:"Time zone বলা।",en:"I'm in Bangladesh, so I'm about eleven hours ahead of Texas. Your morning is my night, and I'm up.",bn:"আমি বাংলাদেশে, Texas থেকে ~১১ ঘণ্টা এগিয়ে। তোমার সকাল আমার রাত, আর আমি জেগে থাকি।",move:"Timezone দুর্বলতা না, speed advantage। 'and I'm up' সেটাই বলে।",tag:"Logistics"},
+{id:"m12-6",m:"m12",cue:"সময় শেষ হয়ে আসছে।",en:"I know we're coming up on time. Two more minutes?",bn:"সময় প্রায় শেষ। আরো দুই মিনিট?",move:"ওর সময়কে সম্মান। অনুমতি চাও, ছোট।",tag:"Logistics"},
+{id:"m12-7",m:"m12",cue:"কল শেষ করা।",en:"Appreciate the time, Wesley. You'll have everything in writing within the hour.",bn:"সময় দেওয়ার জন্য ধন্যবাদ। এক ঘণ্টার মধ্যে সব লিখিত পাবে।",move:"'Appreciate the time' + নির্দিষ্ট প্রতিশ্রুতি। 'Thank you so much for your valuable time' না।",tag:"Logistics"},
+{id:"m12-8",m:"m12",cue:"ও দেরিতে এলো।",en:"No worries at all. We've still got a good fifteen minutes.",bn:"কোনো সমস্যা নেই। এখনো ভালো ১৫ মিনিট আছে।",move:"'a good fifteen minutes' native। ওর দেরিকে বড় কোরো না।",tag:"Logistics"},
+{id:"m12-9",m:"m12",cue:"Reschedule চাও।",en:"Something came up on my end. Can we move this to Thursday, same time?",bn:"আমার দিকে একটা ব্যাপার এসেছে। বৃহস্পতিবার একই সময়ে সরাতে পারি?",move:"কারণ ব্যাখ্যা করো না। নতুন সময় দাও।",tag:"Logistics"},
+{id:"m12-10",m:"m12",cue:"Small talk খোলা, এক লাইন।",en:"How's the season treating you so far?",bn:"এবারের season কেমন যাচ্ছে?",move:"Roofer-দের জীবন season-এ চলে। এটা industry small talk, generic 'how are you' না।",tag:"Logistics"}
+];
+
+const NEVER = [
+ ["Sorry for my English.","English is my second language, so I talk slow.","ক্ষমা = status পড়ে। ঘোষণা = তথ্য।"],
+ ["I hope that's okay.","(কিছু না, শুধু এগোও)","অনুমতি চাওয়ার সুর। তুমি সিদ্ধান্ত নিচ্ছো, ও না।"],
+ ["Kindly ...","Can you ...? / Send me ...","Indian-English pattern। US-এ কেউ বলে না।"],
+ ["Please revert.","Let me know. / Get back to me.","'Revert' মানে আগের অবস্থায় ফেরা, উত্তর না।"],
+ ["Do the needful.","Take care of it. / Handle it.","US-এ অর্থহীন শোনায়।"],
+ ["Sir / Ma'am","(নাম) Wesley, Kirk","Roofer-রা first name-এ কথা বলে। 'Sir' = নিচু status।"],
+ ["I am having a question.","I have a question.","'having' ভুল। Stative verb।"],
+ ["Myself Dihan.","I'm Dihan.","Classic non-native পরিচয়।"],
+ ["Prepone","Move it up / earlier","শব্দটা US English-এ নেই।"],
+ ["Same to same","The same","'same to same' Indian pattern।"],
+ ["At the end of the day","(বাদ দাও)","Jargon, transcript-এ ২০ বার আছে, তবু ব্যান। ফাঁকা শব্দ।"],
+ ["Leverage / synergy / circle back / touch base / bandwidth","use / together / follow up / talk / time","Corporate jargon। Fazio: 'don't speak like a corporate jargon weirdo'।"],
+ ["We guarantee results.","You only pay when a meeting shows up.","'Guarantee' = scam শোনায়। Structure বলো, প্রতিশ্রুতি না।"],
+ ["Quality leads / proven system","booked meetings / roof condition surveys","সবাই এই শব্দ শুনে ঠকেছে।"],
+ ["Free estimate","Roof condition survey","Residential শোনায়। Commercial লোক এড়ায়।"],
+ ["Monthly retainer","Tech fee (three-fifty a month)","'Retainer' = SEO trap-এর স্মৃতি।"],
+ ["Digital marketing / social media marketing","Cold email to facility managers","Google Ads ট্রমা মনে করায়।"],
+ ["I'd love to work with you!","Let's see if this even makes sense.","আগ্রহী শোনালে ও ভাবে তোমার ওকে দরকার। দাম কমাতে বলবে।"],
+ ["I totally understand.","That's fair. / That makes sense.","Fake empathy শোনায়।"],
+ ["Great question!","(সরাসরি উত্তর, বা 'Yeah, I'd ask the same thing.')","Canned। প্রতিটা প্রশ্নে বললে অর্থহীন।"],
+ ["Only 3 spots left!","One roofer per city. (সত্যি হলে)","বানানো scarcity। আসলটাই যথেষ্ট।"],
+ ["Thank you so much for your valuable time.","Appreciate the time.","বেশি কৃতজ্ঞতা = নিচু status।"]
+];
+
+const RULES = [
+ ["Short.","প্রতিটা বাক্য ১২ শব্দের নিচে। ঠোকর খেলে থামো, ছোট করে আবার বলো।"],
+ ["Say it. Then stop.","দাম বলার পর দশ পর্যন্ত গোনো। প্রথম যে কথা বলবে, সে হারবে।"],
+ ["End with a question.","Statement কথা থামায়। প্রশ্ন control দেয়।"],
+ ["Slow is status.","কম শব্দ + ধীর গতি + থামা = ডাক্তারের posture। এটা তোমার অস্ত্র।"],
+ ["Never apologize for English.","ঘোষণা করো, ক্ষমা চেয়ো না। 'If I go quiet, I'm thinking.'"]
+];
+
+const SCRIPT = [
+ ["0:00 open + English line", [
+  "Hey Wesley, thanks for the ten minutes.",
+  "Before we start. English is my second language, so I'll go a bit slow, and I'll put everything in writing after.",
+  "I've got the Fort Worth list open. If it's easier, I can share my screen and walk you through what I'd actually be sending."
+ ], "থামো। ও 'sure' বলবে। Screen share চালু করো।"],
+ ["0:30 questions. ও ৭৫% বলবে", [
+  "How does commercial work come in for you right now?",
+  "Is that steady, or does it swing?",
+  "When it swings, how slow does it get? What does that cost you? Not the jobs. The crew.",
+  "Have you ever paid someone to fix this? How did that go?",
+  "If this is exactly the same twelve months from now, is that fine? Or is that a problem?"
+ ], "প্রতিটা উত্তরের পর: 'Tell me more about that.' তারপর চুপ।"],
+ ["4:00 label", [
+  "So it sounds like the work's fine when it's fine, but you can't plan around it. Am I hearing that right?"
+ ], "লক্ষ্য: 'That's right.'"],
+ ["5:00 offer. ২ মিনিটের বেশি না", [
+  "Based on what you told me, here's how I'd approach it.",
+  "I put facility managers on your calendar. Flat roof, ten years or older, big enough to matter.",
+  "You don't pay me to try. You pay me when one of them shows up and shakes your hand.",
+  "Three-fifty a month covers what I have to buy. Domains, inboxes, the data. That's my cost. Not my profit.",
+  "Three hundred when someone actually shows up. Nobody shows, you owe me nothing.",
+  "One roofer per city. So I'm never handing your competitor the same meeting.",
+  "What's your reaction?"
+ ], "চুপ। দশ গোনো।"],
+ ["7:00 objection", [
+  "That's fair. Can I be straight with you?",
+  "If I got paid on closed contracts, I'd be betting on your close rate. And I've never watched you sell.",
+  "So I charge for the part I control: getting them in front of you. Does that sit okay with you?"
+ ], "তর্ক না। একমত হও, প্রশ্ন করো, মূলে যাও।"],
+ ["9:00 close + next step", [
+  "So, do you want to run it?",
+  "Good. Here's what happens next. I'll send you a short form today. Your service area, what jobs you take, what you won't. You fill it, I get the domains up. Sending starts in two weeks.",
+  "I'll put all of this in writing today. Anything you want me to include that we didn't cover?"
+ ], "Yes শুনলে মুখ বন্ধ। শুধু পরের ধাপ।"]
+];
+
+/* ===================== STATE ===================== */
+const KEY="dse.v1";
+const DAY=86400000;
+const NEW_PER_DAY=10, SESSION_MIN_FOR_STREAK=12;
+let S=load();
+function load(){ try{ const j=localStorage.getItem(KEY); if(j) return JSON.parse(j);}catch(e){} return {cards:{}, start:null, days:{}, words:[], scriptTimes:[], ms:{}, tab:"today", scores:[]}; }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function today(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function dayNum(){ if(!S.start) return 1; return Math.max(1, Math.floor((new Date(today())-new Date(S.start))/DAY)+1); }
+function phase(){ const d=dayNum(); return d<=15?1:d<=30?2:d<=60?3:4; }
+const PHASES={1:"Script in the mouth",2:"Flows, not scripts",3:"Pressure",4:"Own the room"};
+function allCards(){ return CARDS.concat(S.words.map(w=>({id:"w-"+w.id,m:"mw",cue:w.word,en:w.word,bn:"",move:w.note,tag:"My word"}))); }
+function cs(id){ return S.cards[id]||(S.cards[id]={iv:0,ease:2.3,due:null,reps:0,lapses:0,intro:null}); }
+function isDue(id){ const c=S.cards[id]; return c && c.due && c.due<=today(); }
+function isNew(id){ const c=S.cards[id]; return !c || !c.due; }
+function mastered(id){ const c=S.cards[id]; return c && c.iv>=7; }
+function dayRec(){ return S.days[today()]||(S.days[today()]={reviewed:0,shadow:false,script:false,words:0}); }
+function grade(id,g){ const c=cs(id); const t=today();
+  if(g===0){ c.iv=0; c.ease=Math.max(1.3,c.ease-0.2); c.lapses++; c.due=t; }
+  else if(g===1){ c.iv=Math.max(1,Math.round(c.iv*1.2)||1); c.due=addDays(t,c.iv); }
+  else if(g===2){ c.iv=c.iv===0?1:c.iv===1?3:Math.round(c.iv*c.ease); c.due=addDays(t,c.iv); }
+  else { c.iv=c.iv===0?3:Math.round(c.iv*c.ease*1.5); c.ease=Math.min(3,c.ease+0.1); c.due=addDays(t,c.iv); }
+  c.reps++; if(!c.intro) c.intro=t; if(!S.start) S.start=t; dayRec().reviewed++; save(); }
+function addDays(s,n){ const d=new Date(s); d.setDate(d.getDate()+n); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function activeModules(){ const p=phase(); return MODULES.filter(m=>m.phase<=p); }
+function queue(){ const act=new Set(activeModules().map(m=>m.id)); const cards=allCards().filter(c=>act.has(c.m));
+  const due=cards.filter(c=>isDue(c.id)); const introducedToday=cards.filter(c=>S.cards[c.id]&&S.cards[c.id].intro===today()).length;
+  const room=Math.max(0,NEW_PER_DAY-introducedToday); const fresh=cards.filter(c=>isNew(c.id)).slice(0,room);
+  return {due,fresh}; }
+function streak(){ let n=0, d=today(); while(S.days[d] && S.days[d].reviewed>=SESSION_MIN_FOR_STREAK){ n++; d=addDays(d,-1);} return n; }
+
+/* ===================== AUDIO ===================== */
+let VOICE=null;
+function pickVoice(){ try{ const vs=speechSynthesis.getVoices(); if(!vs.length) return; const pref=["Google US English","Samantha","Microsoft Aria","Microsoft Jenny","en-US"];
+  for(const p of pref){ const v=vs.find(v=>v.name.includes(p)||v.lang===p); if(v){VOICE=v;return;} } VOICE=vs.find(v=>v.lang&&v.lang.startsWith("en"))||vs[0]; }catch(e){} }
+if("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
+function speak(text,rate){ return new Promise(res=>{ try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); if(VOICE) u.voice=VOICE; u.lang="en-US"; u.rate=rate||0.92; u.onend=res; u.onerror=res; speechSynthesis.speak(u);}catch(e){res();} }); }
+let shadowing=false;
+async function shadow(text,btn){ if(shadowing){ shadowing=false; speechSynthesis.cancel(); btn.textContent="Shadow x5"; return; }
+  shadowing=true; for(let i=1;i<=5;i++){ if(!shadowing) break; btn.textContent="Shadow "+i+"/5"; await speak(text); await new Promise(r=>setTimeout(r,1400)); }
+  shadowing=false; btn.textContent="Shadow x5"; }
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function norm(s){ return s.toLowerCase().replace(/[^a-z0-9' ]+/g," ").replace(/\s+/g," ").trim(); }
+function similarity(a,b){ const A=norm(a).split(" "), B=new Set(norm(b).split(" ")); if(!A.length) return 0; let hit=0; A.forEach(w=>{ if(B.has(w)) hit++; }); return Math.round(100*hit/A.length); }
+function listen(target,box){ if(!SR){ box.textContent="Voice check isn't available in this browser. Open the file in Chrome on your phone."; return; }
+  let r; try{ r=new SR(); }catch(e){ box.textContent="Microphone blocked here. Open the file in Chrome to use voice check."; return; }
+  r.lang="en-US"; r.interimResults=false; r.maxAlternatives=1; box.className="say"; box.textContent="Listening. Say the line now.";
+  r.onresult=e=>{ const t=e.results[0][0].transcript; const p=similarity(target,t); box.textContent=t+"  ·  "+p+"% match"; box.className="say "+(p>=80?"hit":"miss"); };
+  r.onerror=e=>{ box.textContent= e.error==="not-allowed"?"Microphone blocked here. Open the file in Chrome to use voice check.":"Didn't catch that. Try again."; };
+  r.onend=()=>{ if(box.textContent==="Listening. Say the line now.") box.textContent="Didn't catch that. Try again."; };
+  try{ r.start(); }catch(e){ box.textContent="Couldn't start the microphone."; } }
+
+/* ===================== UI ===================== */
+const main=document.getElementById("main");
+function h(html){ const t=document.createElement("template"); t.innerHTML=html.trim(); return t.content.firstElementChild; }
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function toast(m){ const t=document.getElementById("toast"); t.textContent=m; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),1600); }
+function copy(text){ const done=()=>toast("Copied"); const fb=()=>{ const ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); done(); }catch(e){ toast("Select and copy manually"); } ta.remove(); };
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done,fb); else fb(); }
+function setTab(t){ S.tab=t; view=null; save(); document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t)); render(); }
+document.getElementById("tabs").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b) setTab(b.dataset.tab); });
+let view=null; /* sub-view override: {kind:"session"|"shadow"|"script"|"module"|"card", ...} */
+function render(){ speechSynthesis && speechSynthesis.cancel(); shadowing=false; main.scrollTop=0; main.innerHTML="";
+  if(view){ ({session:renderSession,shadow:renderShadow,script:renderScript,module:renderModule,never:renderNever}[view.kind])(); return; }
+  ({today:renderToday,deck:renderDeck,words:renderWords,progress:renderProgress}[S.tab]||renderToday)(); }
+
+/* ---- Today ---- */
+function renderToday(){ const q=queue(); const d=dayRec(); const p=phase(); const n=dayNum();
+  const s=h(`<section>
+    <div class="topline">
+      <div><div class="eyebrow">Day ${n} of 90 · Phase ${p}</div><div class="display day">${esc(PHASES[p])}</div><div class="phase bn">${esc(phaseBn(p))}</div></div>
+      <div class="streak"><span class="num">${streak()}</span><small>day streak</small></div>
+    </div>
+    <div class="steps">
+      <div class="step ${d.reviewed>=SESSION_MIN_FOR_STREAK?"done":""}"><span class="k">1</span><div><h3>Review</h3><p>${q.due.length} due · ${q.fresh.length} new · ${d.reviewed} done today</p></div><button class="btn primary small" data-a="session" ${q.due.length+q.fresh.length===0?"disabled":""}>Start</button></div>
+      <div class="step ${d.shadow?"done":""}"><span class="k">2</span><div><h3>Shadow</h3><p>Today's lines, five times each, out loud</p></div><button class="btn primary small" data-a="shadow">Start</button></div>
+      <div class="step ${d.script?"done":""}"><span class="k">3</span><div><h3>Read the call script</h3><p>Out loud, on the clock. Target under 12:00</p></div><button class="btn primary small" data-a="script">Start</button></div>
+    </div>
+    <div class="card"><div class="eyebrow" style="margin-bottom:10px">Five rules</div><ul class="rules">${RULES.map(r=>`<li><b>${esc(r[0])}</b><span class="bn">${esc(r[1])}</span></li>`).join("")}</ul></div>
+    <p class="note bn">দিনের send quota শেষ হওয়ার পরে এটা করো। খারাপ দিনে শুধু ধাপ ১।</p>
+  </section>`);
+  s.addEventListener("click",e=>{ const b=e.target.closest("[data-a]"); if(!b) return; view={kind:b.dataset.a}; render(); });
+  main.appendChild(s); }
+function phaseBn(p){ return {1:"script মুখে আনা",2:"flow, script না",3:"চাপের মধ্যে বলা",4:"script ছাড়া, নিজে থেকে"}[p]; }
+
+/* ---- Session ---- */
+function renderSession(){ if(!view.list){ const q=queue(); view.list=q.due.concat(q.fresh); view.i=0; view.done=0; view.total=view.list.length; view.again=[]; view.shown=false; }
+  if(view.i>=view.list.length){ if(view.again.length){ view.list=view.again; view.again=[]; view.i=0; } else return renderSummary(); }
+  const c=view.list[view.i]; const st=S.cards[c.id]; const isObj=c.m==="m7"; const pct=Math.round(100*view.done/Math.max(1,view.total));
+  const s=h(`<section>
+    <div class="sess-head"><button class="back" data-a="exit">Exit</button><span>${view.done} / ${view.total}</span></div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="flash">
+      <div class="meta"><span class="chip">${esc(modName(c.m))}</span>${st&&st.due?"":'<span class="chip">new</span>'}${c.box?`<span class="chip box">Box ${c.box}</span>`:""}</div>
+      <div class="cue ${isObj?"q":"bn"}">${esc(c.cue)}</div>
+      ${isObj?'<p class="note bn">মনে মনে: এটা বাক্স ১ (আসল?), ২ (কাজ করবে?), নাকি ৩ (বাঁচব?)। তারপর জোরে বলো।</p>':'<p class="note bn">আগে নিজে জোরে বলার চেষ্টা করো। তারপর দেখো।</p>'}
+      <div id="back" hidden>
+        <div class="en ${c.en.length>90?"long":""}">${esc(c.en)}</div>
+        <div class="audio" style="margin-top:12px"><button class="btn ghost small" data-a="play">Play</button><button class="btn ghost small" data-a="shadow">Shadow x5</button>${SR?'<button class="btn ghost small" data-a="say">Say it</button>':""}</div>
+        <div class="say" id="say" hidden></div>
+        ${c.bn?`<div class="bn" style="margin-top:12px;color:var(--muted)">${esc(c.bn)}</div>`:""}
+        <div class="move bn" style="margin-top:12px"><b>The move · ${esc(c.tag)}</b>${esc(c.move)}</div>
+      </div>
+      <button class="btn primary wide" id="show" data-a="show">Show the line</button>
+      <div class="grades" id="grades" hidden>
+        <button class="again" data-g="0">Again<small>couldn't</small></button>
+        <button data-g="1">Hard<small>stumbled</small></button>
+        <button data-g="2">Good<small>said it</small></button>
+        <button class="easy" data-g="3">Easy<small>automatic</small></button>
+      </div>
+    </div>
+  </section>`);
+  s.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return;
+    if(b.dataset.a==="exit"){ view=null; render(); return; }
+    if(b.dataset.a==="show"){ s.querySelector("#back").hidden=false; s.querySelector("#grades").hidden=false; b.hidden=true; speak(c.en); return; }
+    if(b.dataset.a==="play"){ speak(c.en); return; }
+    if(b.dataset.a==="shadow"){ shadow(c.en,b); return; }
+    if(b.dataset.a==="say"){ const box=s.querySelector("#say"); box.hidden=false; listen(c.en,box); return; }
+    if(b.dataset.g!==undefined){ const g=+b.dataset.g; grade(c.id,g); if(g===0) view.again.push(c); else view.done++; view.i++; render(); } });
+  main.appendChild(s); }
+function renderSummary(){ const d=dayRec(); const s=h(`<section><div class="card summary"><div class="eyebrow">Session complete</div><div class="num">${view.done}</div><p>lines reviewed · ${d.reviewed} today · streak ${streak()}</p><p class="bn">এবার ধাপ ২: shadow।</p><button class="btn primary wide" data-a="shadow">Go to Shadow</button><button class="btn ghost wide" data-a="home">Back to Today</button></div></section>`);
+  s.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; view=b.dataset.a==="shadow"?{kind:"shadow"}:null; render(); }); main.appendChild(s); }
+function modName(id){ const m=MODULES.find(m=>m.id===id); return m?m.name:id; }
+
+/* ---- Shadow ---- */
+function renderShadow(){ if(!view.list){ const all=allCards(); let list=all.filter(c=>S.cards[c.id]&&S.cards[c.id].intro===today());
+    if(list.length<10){ const act=new Set(activeModules().map(m=>m.id)); const weak=all.filter(c=>act.has(c.m)&&!list.includes(c)&&S.cards[c.id]).sort((a,b)=>S.cards[a.id].ease-S.cards[b.id].ease); list=list.concat(weak.slice(0,10-list.length)); }
+    if(list.length<10){ const act=new Set(activeModules().map(m=>m.id)); list=list.concat(all.filter(c=>act.has(c.m)&&!list.includes(c)).slice(0,10-list.length)); }
+    view.list=list.slice(0,10); view.i=0; }
+  if(view.i>=view.list.length){ dayRec().shadow=true; save(); const s=h(`<section><div class="card summary"><div class="eyebrow">Shadow done</div><div class="num">${view.list.length}</div><p>lines, five times each</p><p class="bn">এবার ধাপ ৩: script জোরে পড়ো।</p><button class="btn primary wide" data-a="script">Go to Script</button><button class="btn ghost wide" data-a="home">Back to Today</button></div></section>`);
+    s.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; view=b.dataset.a==="script"?{kind:"script"}:null; render(); }); main.appendChild(s); return; }
+  const c=view.list[view.i];
+  const s=h(`<section>
+    <div class="sess-head"><button class="back" data-a="exit">Exit</button><span>${view.i+1} / ${view.list.length}</span></div>
+    <div class="bar"><i style="width:${Math.round(100*view.i/view.list.length)}%"></i></div>
+    <div class="flash">
+      <div class="meta"><span class="chip">${esc(modName(c.m))}</span></div>
+      <div class="en ${c.en.length>90?"long":""}">${esc(c.en)}</div>
+      <p class="note bn">Play শুনো। Shadow চালু করো আর সাথে সাথে বলো, একই গতি, একই থামা। পাঁচবার।</p>
+      <div class="audio"><button class="btn ghost small" data-a="play">Play</button><button class="btn primary small" data-a="shadow">Shadow x5</button>${SR?'<button class="btn ghost small" data-a="say">Say it</button>':""}</div>
+      <div class="say" id="say" hidden></div>
+      <div class="move bn"><b>The move · ${esc(c.tag)}</b>${esc(c.move)}</div>
+      <button class="btn primary wide" data-a="next">Next line</button>
+    </div>
+  </section>`);
+  s.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return;
+    if(b.dataset.a==="exit"){ view=null; render(); } else if(b.dataset.a==="play") speak(c.en); else if(b.dataset.a==="shadow") shadow(c.en,b);
+    else if(b.dataset.a==="say"){ const box=s.querySelector("#say"); box.hidden=false; listen(c.en,box); } else if(b.dataset.a==="next"){ view.i++; render(); } });
+  main.appendChild(s); }
+
+/* ---- Script ---- */
+let clockT=null;
+function renderScript(){ let start=null, elapsed=0;
+  const s=h(`<section>
+    <div class="clock" id="clock"><div><div class="eyebrow">Read aloud · target 12:00</div><div class="num" id="t">0:00</div></div><div class="row" style="flex:0 0 auto"><button class="btn primary small" id="go">Start</button><button class="btn ghost small" id="fin" disabled>Finish</button><button class="btn ghost small" id="ex">Exit</button></div></div>
+    <div class="card script">${SCRIPT.map(sec=>`<h4>${esc(sec[0])}</h4>${sec[1].map(l=>`<p>${esc(l)}</p>`).join("")}<p class="dir bn">${esc(sec[2])}</p>`).join("")}</div>
+    <p class="note bn">শেষে সময় লিখে রাখা হবে। ৩টার কম ঠোকরে ১২ মিনিটের নিচে = Day 15 milestone।</p>
+  </section>`);
+  const tEl=s.querySelector("#t"), go=s.querySelector("#go"), fin=s.querySelector("#fin");
+  const fmt=ms=>{ const sec=Math.floor(ms/1000); return Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0"); };
+  go.addEventListener("click",()=>{ if(start){ elapsed+=Date.now()-start; start=null; clearInterval(clockT); go.textContent="Resume"; } else { start=Date.now(); go.textContent="Pause"; fin.disabled=false; clockT=setInterval(()=>{ const e=elapsed+(Date.now()-start); tEl.textContent=fmt(e); s.querySelector("#clock").classList.toggle("over",e>12*60000); },250); } });
+  fin.addEventListener("click",()=>{ if(start){ elapsed+=Date.now()-start; start=null; } clearInterval(clockT); const secs=Math.round(elapsed/1000); S.scriptTimes.push({d:today(),s:secs}); dayRec().script=true; save(); toast("Logged "+fmt(elapsed)); view=null; render(); });
+  s.querySelector("#ex").addEventListener("click",()=>{ clearInterval(clockT); view=null; render(); });
+  main.appendChild(s); }
+
+/* ---- Deck ---- */
+function renderDeck(){ const all=allCards(); const p=phase();
+  const s=h(`<section>
+    <div><div class="eyebrow">Deck</div><h2 class="display" style="font-size:34px">${all.length} lines</h2></div>
+    <div class="mods">${MODULES.map(m=>{ const cards=all.filter(c=>c.m===m.id); const done=cards.filter(c=>mastered(c.id)).length; const pct=cards.length?Math.round(100*done/cards.length):0; const locked=m.phase>p;
+      return `<button class="mod" data-m="${m.id}"><div><h3>${esc(m.name)}</h3><p><span class="bn">${esc(m.bn)}</span> · ${cards.length} lines${locked?" · unlocks in phase "+m.phase:""}</p></div><span class="pct ${pct===100?"full":""}">${pct}%</span></button>`; }).join("")}
+      <button class="mod" data-m="never"><div><h3>Never say</h3><p><span class="bn">নিষিদ্ধ pattern, আর বদলে কী বলবে</span> · ${NEVER.length}</p></div><span class="pct"></span></button>
+    </div>
+    <p class="note">Percent = lines with an interval of 7 days or more.</p>
+  </section>`);
+  s.addEventListener("click",e=>{ const b=e.target.closest("[data-m]"); if(!b) return; view=b.dataset.m==="never"?{kind:"never"}:{kind:"module",m:b.dataset.m}; render(); });
+  main.appendChild(s); }
+function renderModule(){ const m=MODULES.find(x=>x.id===view.m); const cards=allCards().filter(c=>c.m===view.m);
+  const s=h(`<section>
+    <button class="back" data-a="back">Deck</button>
+    <div><div class="eyebrow bn">${esc(m.bn)}</div><h2 class="display" style="font-size:30px">${esc(m.name)}</h2></div>
+    <div class="list">${cards.map(c=>{ const st=S.cards[c.id]; const state=!st||!st.due?"new":st.iv>=7?"mastered":"learning · "+st.iv+"d";
+      return `<div class="item" data-id="${c.id}"><span class="st">${state}${c.box?" · box "+c.box:""}</span><span class="en">${esc(c.en)}</span><span class="bn">${esc(c.cue)}</span><div class="audio"><button class="btn ghost small" data-a="play">Play</button><button class="btn ghost small" data-a="shadow">Shadow x5</button></div></div>`; }).join("")}</div>
+  </section>`);
+  s.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; if(b.dataset.a==="back"){ view=null; render(); return; } const it=b.closest(".item"); const c=cards.find(x=>x.id===it.dataset.id); if(b.dataset.a==="play") speak(c.en); else shadow(c.en,b); });
+  main.appendChild(s); }
+function renderNever(){ const s=h(`<section><button class="back" data-a="back">Deck</button><div><div class="eyebrow">Never say</div><h2 class="display" style="font-size:30px">${NEVER.length} patterns</h2></div>
+  <div class="card"><ul class="never">${NEVER.map(n=>`<li><s>${esc(n[0])}</s><span class="ok">${esc(n[1])}</span><span class="why bn">${esc(n[2])}</span></li>`).join("")}</ul></div></section>`);
+  s.querySelector(".back").addEventListener("click",()=>{ view=null; render(); }); main.appendChild(s); }
+
+/* ---- Words ---- */
+function wordPrompt(w){ return `I'm a non-native English speaker from Bangladesh. I sell booked meetings to US commercial roofing contractors (owners of small roofing companies). I speak slowly and use simple English on sales calls.
+
+Teach me the word or phrase: "${w}"
+
+Give me, in plain English (6th grade level, short sentences):
+1. Meaning in one line.
+2. How it sounds (stress, any tricky sounds).
+3. Three example sentences I could actually say on a call with a roofing contractor. Keep each under 12 words.
+4. When to use it, and when NOT to use it (register: casual, business, or formal).
+5. One common mistake non-native speakers make with it.
+6. One natural alternative a US native would use.
+
+Then give the meaning and the three examples again in Bangla (বাংলা), so I can check I understood. No tables. No emojis.`; }
+function renderWords(){ const d=dayRec(); const s=h(`<section>
+  <div class="count"><span class="num ${d.words>=3?"full":""}">${d.words}</span><div><div class="eyebrow">of 3 words today</div><div class="bn note">প্রতিদিন ৩টা নতুন শব্দ বা phrase। তুমি খুঁজবে, AI বোঝাবে, এখানে জমবে, SRS-এ ঘুরবে।</div></div></div>
+  <div class="card" style="display:grid;gap:12px">
+    <div class="field"><label for="w">Word or phrase</label><input id="w" placeholder="e.g. ballpark, on the fence, walk me through"></div>
+    <div class="row"><button class="btn primary" id="mk">Build the prompt</button></div>
+    <div id="pbox" hidden style="display:grid;gap:8px"><pre class="prompt" id="p"></pre><div class="row"><button class="btn ghost small" id="cp">Copy prompt</button></div><p class="note bn">ChatGPT বা Claude app-এ (free) paste করো। উত্তরটা নিচে paste করে Save।</p></div>
+    <div class="field"><label for="n">What the AI explained (paste here)</label><textarea id="n" placeholder="Paste the explanation. Keep the three example sentences."></textarea></div>
+    <div class="row"><button class="btn primary" id="sv">Save to deck</button></div>
+  </div>
+  <p class="note bn">অথবা INBOX.md-এ শব্দগুলো লিখে রাখো। পরের session-এ আমি ব্যাখ্যা লিখে deck-এ ঢুকিয়ে দেব।</p>
+  <div class="list" id="wl">${S.words.slice().reverse().map(w=>`<div class="item"><span class="st">${esc(w.d)}</span><span class="en">${esc(w.word)}</span><span class="bn" style="white-space:pre-wrap">${esc(w.note.slice(0,220))}${w.note.length>220?"…":""}</span></div>`).join("")}</div>
+  </section>`);
+  const w=s.querySelector("#w"), n=s.querySelector("#n"), p=s.querySelector("#p"), pb=s.querySelector("#pbox");
+  s.querySelector("#mk").addEventListener("click",()=>{ const v=w.value.trim(); if(!v){ toast("Type a word first"); return; } p.textContent=wordPrompt(v); pb.hidden=false; });
+  s.querySelector("#cp").addEventListener("click",()=>copy(p.textContent));
+  s.querySelector("#sv").addEventListener("click",()=>{ const v=w.value.trim(); if(!v){ toast("Type a word first"); return; } S.words.push({id:Date.now().toString(36),word:v,note:n.value.trim()||"(no notes yet)",d:today()}); dayRec().words++; save(); toast("Saved"); render(); });
+  main.appendChild(s); }
+
+/* ---- Progress ---- */
+const MILESTONES=[
+ ["Day 15","Call script read aloud under 12:00, fewer than 3 stumbles (auto when logged)","d15"],
+ ["Day 15","10 deal-killer objections: box + line without looking","d15b"],
+ ["Day 30","Full mock call with an AI roofer, 28/40 or better, 3 days in a row","d30"],
+ ["Day 30","One real voice note sent to a prospect","d30b"],
+ ["Day 60","One real call taken, screen share on","d60"],
+ ["Day 90","One live call with the script closed","d90"],
+ ["Day 90","One weekly client update by voice or Loom","d90b"]
+];
+function renderProgress(){ const all=allCards(); const m=all.filter(c=>mastered(c.id)).length; const seen=all.filter(c=>S.cards[c.id]&&S.cards[c.id].due).length;
+  const best=S.scriptTimes.length?Math.min(...S.scriptTimes.map(t=>t.s)):null; if(best!==null&&best<=720) S.ms.d15=true;
+  const days=[]; for(let i=29;i>=0;i--){ const d=addDays(today(),-i); const r=S.days[d]; days.push(`<i class="${r&&r.reviewed>=SESSION_MIN_FOR_STREAK?"on":""} ${i===0?"today":""}" title="${d}"></i>`); }
+  const times=S.scriptTimes.slice(-14); const mx=Math.max(720,...times.map(t=>t.s));
+  const s=h(`<section>
+    <div><div class="eyebrow">Progress</div><h2 class="display" style="font-size:34px">Day ${dayNum()} of 90</h2></div>
+    <div class="stats"><div class="stat"><span class="num">${streak()}</span><small>streak</small></div><div class="stat"><span class="num">${m}</span><small>mastered</small></div><div class="stat"><span class="num">${seen}</span><small>seen of ${all.length}</small></div></div>
+    <div class="card"><div class="eyebrow" style="margin-bottom:8px">Last 30 days</div><div class="days">${days.join("")}</div></div>
+    <div class="card"><div class="eyebrow" style="margin-bottom:8px">Script time · best ${best!==null?Math.floor(best/60)+":"+String(best%60).padStart(2,"0"):"none yet"}</div>
+      ${times.length?`<div class="times">${times.map(t=>`<i class="${t.s>720?"over":""}" style="height:${Math.round(100*t.s/mx)}%" title="${t.d} ${t.s}s"></i>`).join("")}</div><p class="note">Red bars are over the 12:00 target.</p>`:`<p class="note bn">এখনো একটাও নেই। Today → ধাপ ৩।</p>`}</div>
+    <div class="card"><div class="eyebrow" style="margin-bottom:10px">Milestones</div><ul class="ms">${MILESTONES.map(x=>`<li><input type="checkbox" id="ms-${x[2]}" data-k="${x[2]}" ${S.ms[x[2]]?"checked":""}><span><span class="d">${x[0]}</span><br>${esc(x[1])}</span></li>`).join("")}</ul></div>
+    <div class="card" style="display:grid;gap:8px"><div class="eyebrow">Backup</div><p class="note bn">Progress শুধু এই phone-এ থাকে। Copy করে কোথাও রাখো, বা অন্য device-এ paste করো।</p><div class="row"><button class="btn ghost small" id="exp">Copy backup</button><button class="btn ghost small" id="imp">Paste backup</button></div><textarea id="impbox" hidden placeholder="Paste backup JSON here, then tap Paste backup again"></textarea><button class="btn ghost small" id="reset">Reset all progress</button><div id="resetc" hidden class="row"><button class="btn small" style="color:var(--bad);border:1px solid var(--bad)" id="resety">Yes, erase</button><button class="btn ghost small" id="resetn">Keep it</button></div></div>
+  </section>`);
+  s.addEventListener("change",e=>{ const c=e.target.closest("input[type=checkbox]"); if(c){ S.ms[c.dataset.k]=c.checked; save(); } });
+  s.querySelector("#exp").addEventListener("click",()=>copy(JSON.stringify(S)));
+  const ib=s.querySelector("#impbox"); s.querySelector("#imp").addEventListener("click",()=>{ if(ib.hidden){ ib.hidden=false; ib.focus(); return; } try{ const j=JSON.parse(ib.value); if(!j.cards) throw 0; S=j; save(); toast("Restored"); render(); }catch(e){ toast("That isn't a valid backup"); } });
+  s.querySelector("#reset").addEventListener("click",()=>{ s.querySelector("#resetc").hidden=false; });
+  s.querySelector("#resetn").addEventListener("click",()=>{ s.querySelector("#resetc").hidden=true; });
+  s.querySelector("#resety").addEventListener("click",()=>{ S={cards:{},start:null,days:{},words:[],scriptTimes:[],ms:{},tab:"progress",scores:[]}; save(); toast("Erased"); render(); });
+  main.appendChild(s); }
+
+/* ---- boot ---- */
+setTab(S.tab||"today");
+</script>
+</body>
+</html>
