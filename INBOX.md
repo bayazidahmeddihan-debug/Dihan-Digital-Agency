@@ -38,7 +38,13 @@
 
 *কাজ আটকে থাকলে এখানে থাকবে — কী লাগবে ও কেন, সেই ব্যাখ্যাসহ।*
 
-(এখনো কিছু নেই)
+- **2026-09-30 — Sales English app build শুরু করতে ৫টা উত্তর লাগবে** (পুরো প্ল্যান: `20-SALES-ENGLISH-90-DAY-PLAN.md` §7)। এখানেই নিচে লিখে দাও:
+  1. Device: Android / iPhone / laptop? → speech recognition কোথায় চলবে সেটা ঠিক করে
+  2. দিনে কত মিনিট (২০/৩০/৪৫) আর কোন সময়ে? → দৈনিক block এই সংখ্যায় সাজানো হবে
+  3. Baseline: `19-OBJECTION-CLOSE-PAYMENT.md` Part 5-এর "প্রথম ৩০ সেকেন্ড" জোরে পড়ে রেকর্ড করো, `english/baseline/`-এ রাখো (বা কত সেকেন্ড লাগল, কোথায় আটকালে লেখো) → Day 15-এ উন্নতি মাপার জন্য
+  4. কলে নাম: "Dihan" না "Dee"? (`17-ASTRA` বলে Dee, বাকি সব Dihan)
+  5. App-এর ভেতরে AI roofer (Claude API, ~$১–৩/মাস) না free ChatGPT/Claude voice app? → default: free app
+  - উত্তর: _____
 
 ---
 

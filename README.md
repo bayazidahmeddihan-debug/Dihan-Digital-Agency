@@ -30,6 +30,7 @@
 | **১১** | [**11-LEAD-ENGINE.md**](11-LEAD-ENGINE.md) | **মাসে ১,২০০ ভেরিফাইড লিড — ও catch-all ফাঁদ যা তোমাকে মেরেছিল** | ১৫ মিন |
 | **১২** | [**12-RUNWAY.md**](12-RUNWAY.md) | **টাকার হিসাব — ৩ মাসের প্ল্যান ও $0 ফ্লোর** | ১০ মিন |
 | **১৩** | [**13-EXPERT-KNOWLEDGE.md**](13-EXPERT-KNOWLEDGE.md) | **৪৫টা বই + ৩৮টা YouTube ট্রান্সক্রিপ্ট + mentor research থেকে সংকলিত মাস্টার রেফারেন্স — কপিরাইটিং, সেলস সাইকোলজি, লিড রিসার্চ, ইন্ডাস্ট্রি এক্সপার্টিজ, কন্টেন্ট, মেট্রিক্স, স্ট্র্যাটেজি** | ৩০ মিন |
+| **২০** | [**20-SALES-ENGLISH-90-DAY-PLAN.md**](20-SALES-ENGLISH-90-DAY-PLAN.md) | **Sales English ৯০ দিনের প্ল্যান + vocabulary app blueprint — ১২ module, ৪০০ chunk, Day 15/30/60/90 milestone** | ১৫ মিন |
 
 > ⚠️ **`07` অন্য সব ফাইলকে override করে।** অন্য কোথাও কিছু এর সাথে না মিললে, `07` জেতে।
 
