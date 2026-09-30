@@ -151,6 +151,7 @@ pre.prompt{white-space:pre-wrap;font:13px/1.5 var(--body);background:var(--tint)
 
 /* progress */
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat .num{font-size:28px}
 .stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
 .stat .num{font-size:30px;line-height:1;color:var(--ink)}
 .stat small{display:block;font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
@@ -420,6 +421,61 @@ const SCRIPT = [
  ], "Yes শুনলে মুখ বন্ধ। শুধু পরের ধাপ।"]
 ];
 
+
+/* Patterns: frames you fill with your own words. key = fixed words the voice check listens for. */
+const PATTERNS = [
+{id:"p1",f:"It sounds like ___.",key:"sounds like",bn:"Label। blank-এ একটা পুরো বাক্য বসে (subject + verb)। ওর অনুভূতি বা অবস্থার নাম দাও।",ex:["It sounds like you've been burned before.","It sounds like the work's steady but you can't plan."],task:"একজন roofer বলল referral-এ কাজ আসে কিন্তু মার্চ ফাঁকা। Label দাও।"},
+{id:"p2",f:"How do you ___ right now?",key:"how do you",bn:"Discovery প্রশ্ন। blank-এ verb + object। 'right now' দিলে ও বর্তমান অবস্থা বলে।",ex:["How do you get commercial work right now?","How do you handle replies right now?"],task:"জানতে চাও ও এখন কীভাবে নতুন client পায়।"},
+{id:"p3",f:"What does ___ cost you?",key:"cost you",bn:"খরচের প্রশ্ন। blank-এ noun বা -ing phrase। টাকা না, ব্যথা বের করে।",ex:["What does a slow month cost you?","What does chasing a job cost you?"],task:"ওর ক্রু বসে থাকলে কী যায়, জিজ্ঞেস করো।"},
+{id:"p4",f:"When ___, what happens to ___?",key:"what happens to",bn:"পরিণতির প্রশ্ন। প্রথম blank-এ ঘটনা (it slows down), দ্বিতীয়তে যে জিনিস ক্ষতিগ্রস্ত হয়।",ex:["When it slows down, what happens to the crew?","When a lead vendor sells the same lead five times, what happens to your price?"],task:"referral বন্ধ হলে ওর payroll-এর কী হয়, জিজ্ঞেস করো।"},
+{id:"p5",f:"If ___, is that fine? Or is that a problem?",key:"is that a problem",bn:"সবচেয়ে শক্তিশালী প্রশ্ন। blank-এ 'nothing changes' ধরনের শর্ত। তারপর চুপ।",ex:["If this is the same twelve months from now, is that fine? Or is that a problem?","If March stays empty, is that fine? Or is that a problem?"],task:"ওর pipeline আগামী বছরও একই থাকলে, প্রশ্নটা করো।"},
+{id:"p6",f:"Have you ever ___? How did that go?",key:"how did that go",bn:"Past experience। 'Have you ever' + verb-এর 3rd form (paid, tried, hired)। দ্বিতীয় বাক্য সবসময় একই।",ex:["Have you ever paid someone for leads? How did that go?","Have you ever tried Google Ads? How did that go?"],task:"ও আগে marketing agency নিয়েছিল কিনা, জানো।"},
+{id:"p7",f:"Before I ___, ___?",key:"before i",bn:"অনুমতি বা anchor। প্রথম blank-এ তুমি যা করতে যাচ্ছো, দ্বিতীয়তে প্রশ্ন।",ex:["Before I tell you the price, what does a job cost you to land?","Before I say anything, is this still a good time?"],task:"দাম বলার আগে ওর নিজের সংখ্যা চাও।"},
+{id:"p8",f:"You don't pay me to ___. You pay me when ___.",key:"you pay me when",bn:"Contrast frame। প্রথমে যেটা না (try), পরে যেটা হ্যাঁ (someone shows up)।",ex:["You don't pay me to try. You pay me when one of them shows up.","You don't pay me to send emails. You pay me when a meeting happens."],task:"অফারটা নিজের শব্দে বলো, এই frame-এ।"},
+{id:"p9",f:"I'd rather ___ than ___.",key:"rather",bn:"পছন্দের তুলনা। দুই blank একই form-এ (book you six... than fifteen...)। 'I'd' = I would।",ex:["I'd rather book you six real walks than fifteen warm bodies.","I'd rather lose the deal than cut the price and do a worse job."],task:"বলো তুমি কম কিন্তু ভালো meeting দিতে চাও।"},
+{id:"p10",f:"Worst case, ___. Best case, ___.",key:"worst case",bn:"দুই পথ। প্রথমে খারাপটা সংখ্যায়, পরে ভালোটা অনুভূতিতে।",ex:["Worst case, you pay three-fifty and cancel. Best case, you stop wondering what March looks like.","Worst case, one month. Best case, a full calendar."],task:"ও দোটানায়। দুই পথ দেখাও।"},
+{id:"p11",f:"Can I ___?",key:"can i",bn:"অনুমতি। blank-এ verb। 'Can I be straight with you?' ছোট প্রশ্ন, বড় কাজ।",ex:["Can I be straight with you?","Can I tell you what I hear from most guys in your spot?"],task:"কঠিন সত্য বলার আগে অনুমতি নাও।"},
+{id:"p12",f:"Let me ___.",key:"let me",bn:"সময় কেনা বা control নেওয়া। blank-এ verb। কখনো 'please allow me' না।",ex:["Let me think about that for a second.","Let me make sure I've got this."],task:"ও দ্রুত অনেক কিছু বলল। সময় নাও।"},
+{id:"p13",f:"That's fair. ___?",key:"that's fair",bn:"একমত + প্রশ্ন। objection-এর পরে প্রথম দুই শব্দ সবসময় এটা, তারপর একটা প্রশ্ন।",ex:["That's fair. Compared to what?","That's fair. What would you add?"],task:"ও বলল দাম বেশি। একমত হও, তারপর প্রশ্ন।"},
+{id:"p14",f:"So ___ isn't really the question. The question is ___.",key:"the question is",bn:"Reframe। প্রথম blank-এ ও যা বলেছে (the price), দ্বিতীয়তে আসল বিষয় (whether you believe...)।",ex:["So the three-fifty isn't really the question. The question is whether you believe the meetings show up.","So case studies aren't really the question. The question is what you lose if it doesn't work."],task:"দামের objection-কে বিশ্বাসের প্রশ্নে সরাও।"},
+{id:"p15",f:"Here's what happens next: ___.",key:"happens next",bn:"Yes-এর পরে। blank-এ ২-৩টা ছোট বাক্য, ক্রমে। ব্যাখ্যা না, ধাপ।",ex:["Here's what happens next: I send a short form today, you fill it, I get the domains up.","Here's what happens next: payment link, then I buy your inboxes."],task:"ও yes বলল। পরের ধাপ বলো, তারপর থামো।"},
+{id:"p16",f:"Do you want ___? Or should I ___?",key:"or should i",bn:"Takeaway close। দ্বিতীয় blank-এ তোমার সরে যাওয়া (keep looking)।",ex:["Do you want this? Or should I keep looking?","Do you want the Phoenix slot? Or should I open it up?"],task:"ও অর্ধেক মনে। সিদ্ধান্ত চাও।"},
+{id:"p17",f:"Two options: ___, or ___. Which one?",key:"which one",bn:"Binary choice। খোলা প্রশ্ন ওকে ভাবায়, ভাবলে defer করে। দুটো দাও, তৃতীয় না।",ex:["Two options: we start today, or I check back Thursday. Which one?","Two options: Loom, or a fifteen-minute call. Which one?"],task:"ও 'sounds good' বলল কিন্তু commit করেনি।"},
+{id:"p18",f:"I can control ___. I can't control ___.",key:"can't control",bn:"সীমানা। প্রথমে যা তোমার হাতে (a meeting shows up), পরে যা না (your close rate)।",ex:["I can control whether a facility manager sits down with you. I can't control how you close.","I can control the list. I can't control the weather."],task:"pay-on-close objection-এ তোমার সীমানা বলো।"},
+{id:"p19",f:"Most guys in your spot ___.",key:"in your spot",bn:"Case study ছাড়া social proof। blank-এ ওদের অভিজ্ঞতা। 'you' না, 'most guys'।",ex:["Most guys in your spot have been burned by Angi or Google.","Most guys in your spot don't know what March looks like."],task:"ওর ব্যথা বলো, কিন্তু ওকে সরাসরি না।"},
+{id:"p20",f:"I'll ___ today so you ___.",key:"so you",bn:"প্রতিশ্রুতি + কারণ। 'so you' এর পরে ওর লাভ।",ex:["I'll put it in writing today so you have the number in front of you.","I'll send the list today so you can see the buildings are real."],task:"কল শেষে বলো তুমি কী পাঠাবে আর কেন।"},
+{id:"p21",f:"What would have to be true for ___?",key:"have to be true",bn:"Calibrated 'what' প্রশ্ন। blank-এ 'this to be easy for you' ধরনের ফল। ও নিজেই শর্ত বলে।",ex:["What would have to be true for this to be an easy yes?","What would have to be true for you to start next week?"],task:"আটকে গেছো। ওকে শর্ত বলতে দাও।"},
+{id:"p22",f:"Is this ___, or ___?",key:"or",bn:"Binary discovery। দুই blank বিপরীত (your call / someone else's · steady / swinging)।",ex:["Is this your call, or is someone else in it?","Is that steady, or does it swing?"],task:"জানো সিদ্ধান্ত ওর একার কিনা।"},
+{id:"p23",f:"Not ___. ___.",key:"not",bn:"Hormozi-র ছোট contrast। দুটো noun, কোনো verb না। থামো মাঝখানে।",ex:["Not the jobs. The crew.","Not per lead. Per meeting."],task:"বলো তুমি lead বেচো না, meeting বেচো।"},
+{id:"p24",f:"That's why ___.",key:"that's why",bn:"কারণ জোড়া। আগের বাক্যের সাথে যুক্তি বাঁধে। blank-এ তুমি যা করো।",ex:["That's why I screen hard.","That's why I only get paid when someone shows up."],task:"ও বলল estimator-এর সময় দামি। কারণ দিয়ে জবাব দাও।"}
+];
+const TALK = [
+"Explain your offer to a friend who has nothing to do with roofing.",
+"Tell me what you did today. Simple sentences.",
+"Why only one roofer per city? Explain it.",
+"A roofer says he's too busy. Talk him through it in your own words.",
+"What does a facility manager actually do all day?",
+"Tell the story of a reply that died, and what you'd do differently.",
+"Describe a TPO roof to someone who's never seen one.",
+"A roofer just paid the three-fifty. Walk through the first two weeks.",
+"Why does a slow month hurt a roofer more than it looks?",
+"Introduce yourself in thirty seconds. Then stop talking.",
+"Explain why you only get paid when a meeting shows up.",
+"Why is your time zone an advantage for a US client?",
+"What is a roof condition survey? Explain it simply.",
+"Argue against yourself: why should a roofer not hire you?",
+"Say the five rules in your own words."
+];
+const LISTEN = [
+"Hormozi, 'How to Sell Better than 99% of People', first 5 minutes at 0.75x. Then say three things he said.",
+"Jeremy Miner, 'Secrets to Mastering Cold Calling', first 5 minutes. Copy his tone on one line.",
+"Chris Voss on labels and mirrors, any 5-minute clip. Count how many labels you hear.",
+"Sabri Suby, 'Learn 97% of Sales in 52 Minutes', 5 minutes. Say one idea back in your words.",
+"Any roofing contractor podcast, 5 minutes at normal speed. Write down three words you didn't know, put them in Words.",
+"Hormozi and Daniel G interview, 5 minutes. Notice how short his sentences are.",
+"Saad Khaja cold-calling masterclass, 5 minutes. Say his opening line out loud with his pace."
+];
+
 /* ===================== STATE ===================== */
 const KEY="dse.v1";
 const DAY=86400000;
@@ -436,7 +492,7 @@ function cs(id){ return S.cards[id]||(S.cards[id]={iv:0,ease:2.3,due:null,reps:0
 function isDue(id){ const c=S.cards[id]; return c && c.due && c.due<=today(); }
 function isNew(id){ const c=S.cards[id]; return !c || !c.due; }
 function mastered(id){ const c=S.cards[id]; return c && c.iv>=7; }
-function dayRec(){ return S.days[today()]||(S.days[today()]={reviewed:0,shadow:false,script:false,words:0}); }
+function dayRec(){ return S.days[today()]||(S.days[today()]={reviewed:0,shadow:false,script:false,words:0,speak:0,talk:false}); }
 function grade(id,g){ const c=cs(id); const t=today();
   if(g===0){ c.iv=0; c.ease=Math.max(1.3,c.ease-0.2); c.lapses++; c.due=t; }
   else if(g===1){ c.iv=Math.max(1,Math.round(c.iv*1.2)||1); c.due=addDays(t,c.iv); }
@@ -485,7 +541,7 @@ document.getElementById("tabs").addEventListener("click",e=>{ const b=e.target.c
 let view=null; /* sub-view override: {kind:"session"|"shadow"|"script"|"module"|"card", ...} */
 function render(){ try{ if(TTS) TTS.cancel(); }catch(e){} shadowing=false; main.scrollTop=0; main.innerHTML="";
   try{
-    if(view){ ({session:renderSession,shadow:renderShadow,script:renderScript,module:renderModule,never:renderNever}[view.kind])(); return; }
+    if(view){ ({session:renderSession,shadow:renderShadow,script:renderScript,module:renderModule,never:renderNever,speak:renderSpeak,patterns:renderPatterns}[view.kind])(); return; }
     ({today:renderToday,deck:renderDeck,words:renderWords,progress:renderProgress}[S.tab]||renderToday)();
   }catch(e){ view=null; main.innerHTML='<section><div class="card"><div class="eyebrow">Something broke</div><p class="note">'+esc(e.message)+'</p><button class="btn ghost small" id="rst">Back to Today</button></div></section>'; main.querySelector("#rst").addEventListener("click",()=>{ S.tab="today"; save(); render(); }); } }
 
@@ -500,7 +556,9 @@ function renderToday(){ const q=queue(); const d=dayRec(); const p=phase(); cons
       <div class="step ${d.reviewed>=SESSION_MIN_FOR_STREAK?"done":""}"><span class="k">1</span><div><h3>Review</h3><p>${q.due.length} due · ${q.fresh.length} new · ${d.reviewed} done today</p></div><button class="btn primary small" data-a="session" ${q.due.length+q.fresh.length===0?"disabled":""}>Start</button></div>
       <div class="step ${d.shadow?"done":""}"><span class="k">2</span><div><h3>Shadow</h3><p>Today's lines, five times each, out loud</p></div><button class="btn primary small" data-a="shadow">Start</button></div>
       <div class="step ${d.script?"done":""}"><span class="k">3</span><div><h3>Read the call script</h3><p>Out loud, on the clock. Target under 12:00</p></div><button class="btn primary small" data-a="script">Start</button></div>
+      <div class="step ${d.talk?"done":""}"><span class="k">4</span><div><h3>Speak</h3><p>Five patterns, your own sentences, then 60 seconds free talk${d.speak?" · "+d.speak+" made":""}</p></div><button class="btn primary small" data-a="speak">Start</button></div>
     </div>
+    <div class="card"><div class="eyebrow" style="margin-bottom:6px">Listen today · 5 minutes, native speed</div><p style="margin:0;font-size:14px">${esc(LISTEN[(n-1)%LISTEN.length])}</p><p class="note bn" style="margin:6px 0 0">TTS না, আসল মানুষ। কলে যা ধরতে পারবে না, তার উত্তরও দিতে পারবে না।</p></div>
     <div class="card"><div class="eyebrow" style="margin-bottom:10px">Five rules</div><ul class="rules">${RULES.map(r=>`<li><b>${esc(r[0])}</b><span class="bn">${esc(r[1])}</span></li>`).join("")}</ul></div>
     <p class="note bn">দিনের send quota শেষ হওয়ার পরে এটা করো। খারাপ দিনে শুধু ধাপ ১।</p>
   </section>`);
@@ -588,17 +646,71 @@ function renderScript(){ let start=null, elapsed=0;
   s.querySelector("#ex").addEventListener("click",()=>{ clearInterval(clockT); view=null; render(); });
   main.appendChild(s); }
 
+
+/* ---- Speak: patterns, then free talk ---- */
+function renderSpeak(){ if(!view.list){ const n=dayNum(); const start=((n-1)*5)%PATTERNS.length; view.list=[]; for(let i=0;i<5;i++) view.list.push(PATTERNS[(start+i)%PATTERNS.length]); view.i=0; view.made=0; }
+  if(view.i>=view.list.length) return renderTalk();
+  const c=view.list[view.i];
+  const s=h(`<section>
+    <div class="sess-head"><button class="back" data-a="exit">Exit</button><span>Pattern ${view.i+1} / ${view.list.length}</span></div>
+    <div class="bar"><i style="width:${Math.round(100*view.i/view.list.length)}%"></i></div>
+    <div class="flash">
+      <div class="meta"><span class="chip">Pattern</span></div>
+      <div class="en">${esc(c.f)}</div>
+      <div class="bn" style="color:var(--muted);font-size:14px">${esc(c.bn)}</div>
+      <div class="list">${c.ex.map(e=>`<div class="item" data-ex="${esc(e)}"><span class="en" style="font-size:15px">${esc(e)}</span>${TTS?'<div class="audio"><button class="btn ghost small" data-a="play">Play</button></div>':""}</div>`).join("")}</div>
+      <div class="move bn"><b>Your turn</b>${esc(c.task)}<br><span style="opacity:.8">নিজের বাক্য বানাও, জোরে বলো। নিখুঁত লাগবে না। pattern-এর শব্দগুলো থাকলেই হলো।</span></div>
+      ${SR?'<button class="btn ghost wide" data-a="say">Say it</button><div class="say" id="say" hidden></div>':'<p class="note bn">এখানে mic নেই। জোরে বলো, তারপর নিচে ঠিক করো।</p>'}
+      <div class="row"><button class="btn ghost" data-a="skip">Couldn't</button><button class="btn primary" data-a="made">Said my own</button></div>
+    </div>
+  </section>`);
+  s.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return;
+    if(b.dataset.a==="exit"){ view=null; render(); return; }
+    if(b.dataset.a==="play"){ speak(b.closest(".item").dataset.ex); return; }
+    if(b.dataset.a==="say"){ const box=s.querySelector("#say"); box.hidden=false; listenPattern(c.key,box); return; }
+    if(b.dataset.a==="made"){ view.made++; dayRec().speak++; save(); }
+    view.i++; render(); });
+  main.appendChild(s); }
+function listenPattern(key,box){ if(!SR){ box.textContent="Voice check isn't available here."; return; } let r; try{ r=new SR(); }catch(e){ box.textContent="Microphone blocked here."; return; }
+  r.lang="en-US"; r.interimResults=false; box.className="say"; box.textContent="Listening. Say your sentence.";
+  r.onresult=e=>{ const t=e.results[0][0].transcript; const ok=norm(t).includes(norm(key)); box.textContent=t+(ok?"  ·  pattern used":"  ·  didn't hear: "+key); box.className="say "+(ok?"hit":"miss"); };
+  r.onerror=e=>{ box.textContent= e.error==="not-allowed"?"Microphone blocked here.":"Didn't catch that. Try again."; };
+  try{ r.start(); }catch(e){ box.textContent="Couldn't start the microphone."; } }
+function renderTalk(){ const n=dayNum(); const topic=TALK[(n-1)%TALK.length]; let left=60, t=null;
+  const s=h(`<section>
+    <div class="sess-head"><button class="back" data-a="exit">Exit</button><span>Free talk</span></div>
+    <div class="flash" style="align-items:center;text-align:center">
+      <div class="eyebrow">60 seconds, no script</div>
+      <div class="en" style="font-size:22px">${esc(topic)}</div>
+      <div class="num display" id="tk" style="font-size:64px;color:var(--accent)">1:00</div>
+      <p class="note bn" style="margin:0">থামলে থামো, তারপর আবার বলো। 'um' না, চুপ। চুপ থাকা ঠিক আছে।</p>
+      <button class="btn primary wide" id="go">Start talking</button>
+      <button class="btn ghost wide" id="done" hidden>Done</button>
+    </div>
+    <p class="note bn">শেষে নিজেকে তিনটা প্রশ্ন: বাক্য ছোট ছিল? থেমেছি, না 'um' বলেছি? প্রশ্নে শেষ করেছি?</p>
+  </section>`);
+  const tk=s.querySelector("#tk"), go=s.querySelector("#go"), done=s.querySelector("#done");
+  go.addEventListener("click",()=>{ go.hidden=true; done.hidden=false; t=setInterval(()=>{ left--; tk.textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0"); if(left<=0){ clearInterval(t); tk.textContent="0:00"; done.textContent="Done"; } },1000); });
+  const finish=()=>{ clearInterval(t); dayRec().talk=true; save(); toast("Speak done · "+view.made+" of 5 patterns"); view=null; render(); };
+  done.addEventListener("click",finish);
+  s.querySelector(".back").addEventListener("click",()=>{ clearInterval(t); view=null; render(); });
+  main.appendChild(s); }
+function renderPatterns(){ const s=h(`<section><button class="back" data-a="back">Deck</button><div><div class="eyebrow bn">নিজের বাক্য বানানোর ছাঁচ</div><h2 class="display" style="font-size:26px">${PATTERNS.length} patterns</h2></div>
+  <div class="list">${PATTERNS.map(c=>`<div class="item"><span class="en">${esc(c.f)}</span><span class="bn">${esc(c.bn)}</span><span class="note">${esc(c.ex[0])}</span></div>`).join("")}</div></section>`);
+  s.querySelector(".back").addEventListener("click",()=>{ view=null; render(); }); main.appendChild(s); }
+
 /* ---- Deck ---- */
 function renderDeck(){ const all=allCards(); const p=phase();
   const s=h(`<section>
     <div><div class="eyebrow">Deck</div><h2 class="display" style="font-size:28px">${all.length} lines</h2></div>
     <div class="mods">${MODULES.map(m=>{ const cards=all.filter(c=>c.m===m.id); const done=cards.filter(c=>mastered(c.id)).length; const pct=cards.length?Math.round(100*done/cards.length):0; const locked=m.phase>p;
       return `<button class="mod" data-m="${m.id}"><div><h3>${esc(m.name)}</h3><p><span class="bn">${esc(m.bn)}</span> · ${cards.length} lines${locked?" · unlocks in phase "+m.phase:""}</p></div><span class="pct ${pct===100?"full":""}">${pct}%</span></button>`; }).join("")}
+      <button class="mod" data-m="patterns"><div><h3>Patterns</h3><p><span class="bn">ছাঁচ: blank-এ নিজের শব্দ বসাও</span> · ${PATTERNS.length}</p></div><span class="pct"></span></button>
       <button class="mod" data-m="never"><div><h3>Never say</h3><p><span class="bn">নিষিদ্ধ pattern, আর বদলে কী বলবে</span> · ${NEVER.length}</p></div><span class="pct"></span></button>
     </div>
     <p class="note">Percent = lines with an interval of 7 days or more.</p>
   </section>`);
-  s.addEventListener("click",e=>{ const b=e.target.closest("[data-m]"); if(!b) return; view=b.dataset.m==="never"?{kind:"never"}:{kind:"module",m:b.dataset.m}; render(); });
+  s.addEventListener("click",e=>{ const b=e.target.closest("[data-m]"); if(!b) return; view=b.dataset.m==="never"?{kind:"never"}:b.dataset.m==="patterns"?{kind:"patterns"}:{kind:"module",m:b.dataset.m}; render(); });
   main.appendChild(s); }
 function renderModule(){ const m=MODULES.find(x=>x.id===view.m); const cards=allCards().filter(c=>c.m===view.m);
   const s=h(`<section>
@@ -661,7 +773,7 @@ function renderProgress(){ const all=allCards(); const m=all.filter(c=>mastered(
   const times=S.scriptTimes.slice(-14); const mx=Math.max(720,...times.map(t=>t.s));
   const s=h(`<section>
     <div><div class="eyebrow">Progress</div><h2 class="display" style="font-size:28px">Day ${dayNum()} of 90</h2></div>
-    <div class="stats"><div class="stat"><span class="num">${streak()}</span><small>streak</small></div><div class="stat"><span class="num">${m}</span><small>mastered</small></div><div class="stat"><span class="num">${seen}</span><small>seen of ${all.length}</small></div></div>
+    <div class="stats"><div class="stat"><span class="num">${streak()}</span><small>streak</small></div><div class="stat"><span class="num">${m}</span><small>mastered</small></div><div class="stat"><span class="num">${Object.values(S.days).reduce((a,r)=>a+(r.speak||0),0)}</span><small>own sentences</small></div></div>
     <div class="card"><div class="eyebrow" style="margin-bottom:8px">Last 30 days</div><div class="days">${days.join("")}</div></div>
     <div class="card"><div class="eyebrow" style="margin-bottom:8px">Script time · best ${best!==null?Math.floor(best/60)+":"+String(best%60).padStart(2,"0"):"none yet"}</div>
       ${times.length?`<div class="times">${times.map(t=>`<i class="${t.s>720?"over":""}" style="height:${Math.round(100*t.s/mx)}%" title="${t.d} ${t.s}s"></i>`).join("")}</div><p class="note">Red bars are over the 12:00 target.</p>`:`<p class="note bn">এখনো একটাও নেই। Today → ধাপ ৩।</p>`}</div>
