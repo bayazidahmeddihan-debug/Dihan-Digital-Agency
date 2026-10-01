@@ -1,0 +1,140 @@
+Smartlead.ai - Performance Metrics
+Date Range: 2026-08-16 - 2026-09-30
+Filters: All Campaigns | All Clients
+
+========================================
+PERFORMANCE METRICS
+========================================
+Emails Sent: 584
+Leads (Active + Inactive): 223
+
+Opened: 0
+Open Rate: 0.00%
+
+Replied: 9
+Reply Rate: 4.04%
+
+Positive Reply: 3
+Positive Reply Rate: 33.33%
+
+Bounced: 0
+Bounce Rate: 0.00%
+
+========================================
+MAILBOXES STATS
+========================================
+Total Mailbox Connected: 10
+Mailbox in Use: 10
+Disconnected Mailboxes: 0
+Mailboxes without Warmup Enabled: 0
+
+========================================
+CAMPAIGNS STATS
+========================================
+Total Campaigns: 4
+Active: 1
+Paused: 1
+Drafted: 0
+Completed: 0
+Stopped: 0
+With Smart Servers: 0
+
+========================================
+KEY CAMPAIGN OPTIMIZATION METRICS
+========================================
+Average Leads Contacted Before First Campaign Reply: 0
+Average Reply Rate for Follow-up Emails/Sequences: 0.51%
+Median Time Between Contacting Leads and Getting Their First Reply: 8d 6h 57m 17s
+
+========================================
+LEAD STATS
+========================================
+Total Leads (Active) Contacted: 223
+New Leads Reached: 223 (100%)
+Follow Up Leads: 0 (0%)
+
+========================================
+LEAD RESPONSE CATEGORIES
+========================================
+No data found
+
+========================================
+CAMPAIGN WISE RESPONSE ANALYSIS
+========================================
+Total Responses: 9
+Positive: 4
+Neutral: 5
+Negative: 0
+Uncategorized: 0
+
+========================================
+EMAIL PROVIDERS PERFORMANCE OVERVIEW
+========================================
+Email Provider: SMTP
+Tags: -
+Sent: 584
+Open %: 0.00%
+Reply %: 4.04%
+Bounce %: 0.00%
+
+========================================
+EMAIL HEALTH METRICS
+========================================
+Mailbox: dihan@dihanahmed.com
+Lead Contacted: 36
+Email Sent: 99
+Opened: 0.00% (0)
+Replied: 2.63% (1)
+Positive Reply: 0.00% (0)
+Bounce: 0.00% (0)
+
+Mailbox: dihan@dihanhq.com
+Lead Contacted: 39
+Email Sent: 99
+Opened: 0.00% (0)
+Replied: 10.26% (4)
+Positive Reply: 50.00% (2)
+Bounce: 0.00% (0)
+
+Mailbox: bayazid@dihanhq.com
+Lead Contacted: 37
+Email Sent: 97
+Opened: 0.00% (0)
+Replied: 2.70% (1)
+Positive Reply: 0.00% (0)
+Bounce: 0.00% (0)
+
+Mailbox: bayazid@dihanworks.com
+Lead Contacted: 36
+Email Sent: 97
+Opened: 0.00% (0)
+Replied: 0.00% (0)
+Positive Reply: 0.00% (0)
+Bounce: 0.00% (0)
+
+Mailbox: bayazid@dihanahmed.com
+Lead Contacted: 36
+Email Sent: 96
+Opened: 0.00% (0)
+Replied: 5.56% (2)
+Positive Reply: 50.00% (1)
+Bounce: 0.00% (0)
+
+========================================
+TOP CAMPAIGN PERFORMANCE
+========================================
+Campaign Name: Commercial Roofing Survey Campaign 1st
+Lead contacted: 859
+Email Sent: 2696
+Open Rate: 0.00% (0)
+Reply Rate: 1.66% (17)
+Positive Reply: 23.53% (4)
+Bounce Rate: 1.75% (16)
+
+Campaign Name: 2nd Campaign (Commercial Roofing Survey)
+Lead contacted: 223
+Email Sent: 584
+Open Rate: 0.00% (0)
+Reply Rate: 4.04% (9)
+Positive Reply: 33.33% (3)
+Bounce Rate: 0.00% (0)
