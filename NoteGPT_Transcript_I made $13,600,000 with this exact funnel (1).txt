@@ -1,0 +1,71 @@
+00:00:00 - 00:00:53
+I made $13.6 million with this exact funnel and I'm going to show you exactly how it's built so that you can copy it. Now, this is the diagram that we're going to be going into in detail, but before we do that, if you don't know who I am, my name is Daniel Fazio. We've made $30 million in the past 4 years. Here are some screenshots of that. More than half of which is selling done-for-you service. So, I'm not just sitting here selling like coaching programs and info guy. Like we actively sell done-for-you
+
+00:00:27 - 00:01:18
+services, right? And secondarily, we're hosting a live 4-day workshop on May 11th to 14th showing you how to build this entire funnel yourself and how to scale it. So, that'll be at the first link in the description. If you want to see that sales page, you can go there. Tickets are only $67 with recordings included. We're going over cold traffic offers and funnels, sales processes, automations, and hiring closers, operations team and AI and fulfillment, and making ad creatives and media
+
+00:00:53 - 00:01:46
+buying. If you are watching this video after those dates, you're just going to have to get on the waitlist or check out the other products in the description. So, am I promising you get any results from this video? No. The probability you make any money at all is close to zero. So, most people try to run ads actually lose all of their money. That is the most probable outcome for most people. If it was so easy, everybody would be a everybody would be a millionaire, but they're not. So, let's go over this
+
+00:01:19 - 00:02:20
+exact funnel and I'm going to walk you through all of the points of it in detail. So, we start with Meta ads, right? And we like to use opt-in pages. I know a lot of people don't like to use opt-in pages that say don't use an opt-in page makes you poor. We've consistently found that we do profusely better with opt-in pages. And the reasoning why is because we do a ton of calling and a ton of emailing. So, a lot of people who say that opt-ins don't work are just not having setters absolutely
+
+00:01:49 - 00:02:42
+blitz call every single person who opts in and they're not sending even remotely close to enough emails. So, what happens is someone from the Meta ads hits the opt-in page. They're either going to opt in or they're not going to opt in. If they don't opt in, they're just going to see more ads. Now, you might be asking, "Daniel, do you have dedicated retargeting campaigns?" Sometimes. If it's purely cold traffic and there's really no like if if there's no like audience base, so
+
+00:02:16 - 00:03:09
+like you're a content creator, I don't do it. So, like at ListKit for instance, I don't have dedicated retargeting campaigns. But at Client Ascension, so like you you would be in the Client Ascension pool. Like you probably see my ads. Just you probably clicked my stuff before. I have dedicated retargeting campaigns for people at Client Ascension. Now, okay. So, of the people who don't opt in, they keep getting the ads, which hopefully makes them opt in at some point, right? So, okay, so you get the people who do
+
+00:02:43 - 00:03:37
+opt in. We get the name, email, and phone number. Once they do that, they're immediately sent to a VSL page. Now, on this VSL page, there's a button under the video. That is an application on Typeform. So, when people go through that application, they are assigned a lead score based off of the questions that they answer. So, there it's it it ranges anywhere from like -5 up to like eight or something like that. Now, there's no like standard like the point system has to be exactly
+
+00:03:10 - 00:04:03
+this. You make it up yourself. Like you make up the the scoring and what questions have what score and what score is qualified for for you. You just make it up, right? It just so happens that mine is if they ever if they are a four or above after the application, we let them immediately book in a call with a closer directly. If they had an application score of three, they book in with a setter first. Now, if they have application score of two or below, they are outright rejected. So, what happens here is I'm I'm going to
+
+00:03:37 - 00:04:28
+I'm going to I'm going to go back over here real quick. So, say they opted in on the opt-in page, but then they don't submit an application or book a call. Our setters are calling them at the phone number that they entered like a lot. Like we do a like hella calling. We have a 30-day automated email sequence where it's just 30 days of email straight. And then we also do daily broadcast emails at Monday through Friday. So, if they're in that 30-day window, they're also on top of
+
+00:04:02 - 00:04:51
+the broadcast emails, they're also getting that that automated sequence. Yeah, so I'm not excluding those people. That like these people are just getting an absolutely profuse amount of emails and that's just how that works. So, now over here, um setter qualification. So, setter qualifies the prospect to ensure they can afford the offers and have the ability to purchase. So, remember that that's the people who are threes. So, of the threes, they're booking call with the setter. Now, if the set and the
+
+00:04:27 - 00:05:11
+setter's trying to qualify them. If they're not qualified, then the setter would just disqualify them and basically say like this offer isn't for you. Now, if they are qualified, then the setter's going to book them directly onto the closer's calendar. So, the setter is really just acting like the application itself. And like the setter's going to reveal the prices of the offers and make sure that uh they're qualified prospects. Like their like their TAM is big enough cuz it's a cold email offer
+
+00:04:49 - 00:05:36
+we're selling. Um so, they get booked directly onto the closers. So, then we go over here. Uh the closer calls, we have two offers. Um So, we have a a cold email only offer that ranges from a thousand a month to five thousand a month. And then we have an omni-channel offer, which is cold email plus cold calling, so that ranges from six thousand to twenty-eight thousand a month. And obviously, the goal of all of this is to get people to purchase those things. Okay, so let's go back over here real quick. Um so, so
+
+00:05:12 - 00:06:13
+people hit any of the pages. Um pixel pixeling and retargeting. So, everyone who lands on any public page is tracked by our Meta pixel. And we do what's called content remarketing. So, this is um this isn't straight up just direct response. It's like we take our YouTube videos, upload them to Meta, and make the campaign objective video views. And we just target every single person who has hit the pixel and it's $1 per day per video. So, there's 30 total videos, it's literally $30 a day. Um there's no
+
+00:05:42 - 00:06:33
+objective on it. There's no CTA on it. It's literally like it's just trying to get them to through play the video and just watch content from us and that's it. Now, additional traffic sources over here because when you spend $6,000 a day and you spend over $3 million of ads, you have an absolutely insane amount of people who have opted in and then you have a lot of leads and you have a giant email list. So, we do a webinar every 2 weeks. So, it's a free live training on the cold email and cold calling. Um then
+
+00:06:08 - 00:06:59
+we CTA at the end like, "Hey, if you want these offers, like here's the prices. You can book a call here." And then we we let them bypass the application and just go straight to closers on that because we kind of already done selling. Now, we also do live challenges every 2 to 3 months. Generally about like a $47 ticket. That's three to four or sometimes five days live, two to three hours each day. Um and then we upsell at the end. Uh so, they can either self-checkout right there at the end of it cuz at that point
+
+00:06:33 - 00:07:22
+they've watched like 10 hours of us and they're like sold. The parasocial relationship is really deep at that point. Um and then they they can immediately buy or they get booked in with the closers. So, and they and then they again bypass the application because like we just did we did a bunch of selling here. So, like we got to understand like what these are right here is we're not sending this to cold. These are just purely the people who have opted in. And this is just another reason why I like opt-ins so
+
+00:06:58 - 00:07:50
+much is that you get to do something like that. Like if you didn't if you weren't using opt-ins, like you wouldn't have an email list of 30,000 people. Like it's just like your your ad spend if they didn't book a call, the leads were just evaporated. Get what I'm saying? So, this is the whole funnel. Um we've made $13.6 million from $3 million of ads been doing that. And um it's really it's really quite simple to be honest with you. Um and I'll show you how to build this all
+
+00:07:24 - 00:08:05
+of it end to end on the live scaling with ads workshop that we're doing that I mentioned earlier. So, uh it's at the first link in the description. This is what the landing page looks like. Uh what you do is uh day one, we're talking about offers and funnels. So, building that offer for cold traffic. Um then we're going to sales processes, automations, and hiring closers. That'll be with my partner Dan Crowley. Uh then we're doing operations team and AI and fulfillment. That's with my other
+
+00:07:45 - 00:08:37
+partner Andre. And then we're doing ad creatives and media buying. So, using AI to make uh ad creatives, using AI to make uh static ads, how to set up all the media buying, how to just just just it's A to Z every single thing that you would need, right? So, this is what the page looks like. You click on it, get my ticket now. Uh you put your name, email, and phone number in there and then you will go to a checkout page and the the tickets are currently $67. Now, if you're watching this after May 11th,
+
+00:08:11 - 00:09:01
+which is when sales end and the challenge begins, then you'll either have to get in the waitlist for that or you can check out the other products. So, um you can go to the AI business challenge instead. Now, this is uh this is uh uh uh this is for if you want to run a 2 20K a month marketing agency by yourself. So, it's like you using AI to do the work. So, this is about building an AI business. This is generally for people who are below like 20K a month. Like you really like this right here,
+
+00:08:36 - 00:09:26
+the scaling with ads workshop, you really shouldn't be doing this unless you're at like at least 20K a month cuz you just can't afford to spend money in ads. You just can't. So, if you're below that, like you really should do the AI business challenge instead. The next one is on June 1st. Um so, not too long after the scaling with ads workshop. Uh you can also just join the Olympia mastermind directly. Um that's at joinolympia.com. Let me show you right here. Um you can just go here
+
+00:09:01 - 00:09:49
+and you can see how that offer works. You can opt in here, watch the video explainer. Um or you can just join the AI assisted agency program directly. And that is our coaching program for building an AI assisted agency. So, there's a whole sales letter of this. Uh you click this, you put your stuff in there, and you can watch a full video explainer of that as well. But uh yeah, this is the this is the full funnel. Uh we spent $3 million on this and made $13.6 million. And again, like that's
+
+00:09:25 - 00:10:08
+what we're going to show you in the workshop. So, if you want to check that out, go for it. And it's uh it's really simple, but the nuance of it is really just like, "Okay, well, how do you set up the funnel? What do you say in the ad creatives? Like is my offer good enough for cold traffic? How do I hire closers? What should the sales script be? What are the automations beyond that? How do I use AI in fulfillment?" Like you get the point. Like all all of that stuff, that's what
+
+00:09:46 - 00:10:20
+we show you. But if you have enough knowledge yourself and just are proficient in funnels and copywriting yourself immediately and you just want to know what the structure of the funnel is, that's that's why I included this this this visual graphic right here. And uh yeah, that's it. All right, peace out, guys. Love you. Bye. Peace.
