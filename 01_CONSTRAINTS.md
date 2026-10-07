@@ -24,10 +24,20 @@ gets cut to afford it out of $150.
 
 ## Capability
 
-**No live English calls.** English speaking is in active improvement but not
-usable for sales. Every offer, sales process and delivery method must work
-fully async — email, Loom, chat, written proposal. Assume no calls until he
-says otherwise.
+**Calls are back on, as of 2026-10-07.** The old "no live English calls" rule
+is retired. Six positive replies produced zero meetings, every one of them
+dying after the reply, so the async-only route is not working. He now phones
+people who reply and runs a 15-minute Zoom to close.
+
+English is still a real constraint, not a solved one. It is his third
+language and he freezes under pressure. So every line written for him to say
+out loud must be short (8 words or fewer where possible, never more than 12)
+and use plain words. A long or clever sentence will not come out of his mouth
+on a call. The system for this is `20-SALES-DOJO.md`, including a survival kit
+for the moments he does not understand or goes blank.
+
+Loom, written proposals and email remain in use as support, not as the whole
+sales process.
 
 He reads English well. He does not trust his own client-facing writing, so all
 prospect-facing and client-facing English is written for him.

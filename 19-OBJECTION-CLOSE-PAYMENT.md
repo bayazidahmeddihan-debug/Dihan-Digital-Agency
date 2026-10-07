@@ -1,6 +1,11 @@
 # ১৯ — OBJECTION · CLOSE · PAYMENT
 ### টপ ১% স্ক্রিপ্ট — বোঝার জন্য, মুখস্থ করার জন্য না
 
+> ⚠️ **পুরনো। এখন `20-SALES-DOJO.md` ব্যবহার করো।**
+> ৭ অক্টোবর ২০২৬-এ Dihan সিদ্ধান্ত নিয়েছে: এখন থেকে ফোন আর মিটিং করা হবে, শুধু async না।
+> নতুন ফাইলে চ্যাট, ফোন, মিটিং, survival kit, industry, ফ্রেজ আর practice system একসাথে আছে।
+> এই ফাইলটা রেফারেন্স হিসেবে রাখা হলো।
+
 *উৎস: ৯০-objection deep research (`deliverables/research/roofer-objection-inventory-90.pdf`) · `15-SALES-PLAYBOOK.md` · `08-NO-CALL-SYSTEM.md` · `09-HORMOZI-LAYER.md` · `13-EXPERT-KNOWLEDGE.md` · `18-ASSET-PACK/` · তোমার নিজের ৬টা আসল reply*
 *তৈরি: ১৬ সেপ্টেম্বর ২০২৬*
 

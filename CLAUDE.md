@@ -18,7 +18,7 @@
 ## গুরুত্বপূর্ণ constraint (সব সাজেশনে মানতে হবে)
 
 1. **বাজেট খুব কম** — মাসে সর্বোচ্চ ~$150। দামি টুল ($100+/mo) সাজেস্ট করবে না।
-2. **ইংরেজি speaking দুর্বল** — live sales call এড়িয়ে চলে। সব closing async হতে হবে (email, Loom, লিখিত proposal)।
+2. **ইংরেজি speaking দুর্বল, কিন্তু কল এখন করবে** (সিদ্ধান্ত ৭ অক্টোবর ২০২৬)। পুরনো "সব closing async" নিয়ম বাতিল — ৬টা positive reply-তে ০টা মিটিং হওয়ার পর। এখন reply এলে ফোন, তারপর Zoom মিটিং, মিটিংয়েই ক্লোজ। সব কথা **খুব সহজ ছোট বাক্যে** লিখবে (৮ শব্দের কম), কারণ ইংরেজি তার তৃতীয় ভাষা। সিস্টেম: `20-SALES-DOJO.md`। Loom আর লিখিত proposal সহায়ক হিসেবে থাকছে।
 3. **আগে দুইবার quit করেছে** (জানুয়ারি, এপ্রিল ২০২৬)। তাই সব প্ল্যানে ৭-১৪ দিনের মধ্যে ফিডব্যাক লুপ থাকতে হবে।
 4. **একা কাজ করে** — কোনো টিম নেই। যা ডেলিভার করতে বলা হবে তা একজন + AI করতে পারতে হবে।
 
@@ -91,6 +91,10 @@
 | `11-LEAD-ENGINE.md` | মাসে ১,২০০ ভেরিফাইড লিড বানানোর সিস্টেম |
 | `12-RUNWAY.md` | টাকার হিসাব — ৩ মাসের প্ল্যান |
 | **`13-EXPERT-KNOWLEDGE.md`** | **৪৫টা বই + ৩৮টা YouTube ট্রান্সক্রিপ্ট + mentor research থেকে সংকলিত মাস্টার রেফারেন্স — কপিরাইটিং, সেলস সাইকোলজি, লিড রিসার্চ, ইন্ডাস্ট্রি এক্সপার্টিজ, কন্টেন্ট, মেট্রিক্স, স্ট্র্যাটেজি** |
+| **`20-SALES-DOJO.md`** | **কথা বলে বিক্রি করার source of truth — চ্যাট, ফোন, মিটিং, আটকে গেলে কী বলবে, industry, ৫০ ফ্রেজ, practice system। ১৫/১৭/১৯ ফাইলগুলোর জায়গা নিয়েছে** |
+| `20-ROLEPLAY-PROMPT.md` | ChatGPT/Gemini-তে roofer role-play করার prompt |
+| `20-PRACTICE-TRACKER.csv` | Drill ID, লেভেল, পাসের নিয়ম — Google Sheet-এ import করার জন্য |
+| `research-notes/` | ১৮টা বই + ৩০+ ট্রান্সক্রিপ্ট + roofing industry রিসার্চের কাঁচা নোট (English)। `20-SALES-DOJO.md`-এর উৎস |
 
 **⚠️ `07-FAZIO-SYSTEM.md` হলো source of truth।** অন্য ফাইলের সাথে বিরোধ হলে ওটার নিয়মই চলবে। মূল উৎস: `C:\Users\bayzi\OneDrive\Documents\Youtube Video Trancescript\` (৩৭টা ব্যবসা-প্রাসঙ্গিক ট্রান্সক্রিপ্ট, সবগুলো পড়া হয়েছে — সম্পূর্ণ distillation `13-EXPERT-KNOWLEDGE.md`-এ, পাশাপাশি `C:\Users\bayzi\.claude\knowledge\shared\youtube-insights.md`-এও)।
 

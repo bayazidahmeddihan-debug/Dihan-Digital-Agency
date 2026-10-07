@@ -1,5 +1,10 @@
 # 17 — Astra Sales Prompt (মিটিং, Objection, Close, Payment)
 
+> ⚠️ **পুরনো। এখন `20-SALES-DOJO.md` ব্যবহার করো।**
+> ৭ অক্টোবর ২০২৬-এ Dihan সিদ্ধান্ত নিয়েছে: এখন থেকে ফোন আর মিটিং করা হবে, শুধু async না।
+> নতুন ফাইলে চ্যাট, ফোন, মিটিং, survival kit, industry, ফ্রেজ আর practice system একসাথে আছে।
+> এই ফাইলটা রেফারেন্স হিসেবে রাখা হলো।
+
 **উদ্দেশ্য:** ChatGPT-6 Astra-কে দিয়ে world top 1% closer-দের মতো script বানানো — Hormozi/Cardone/Voss level, কিন্তু সহজ English-এ (Dihan-এর জন্য পড়া যায় এমন)।
 
 **ব্যবহার:**

@@ -2,6 +2,11 @@
 ### Dihan Digital — কথা বলা, বিশ্বাস তৈরি, objection সামলানো, ডিল ক্লোজ
 *উৎস: Hormozi Ultimate Sales Course (সম্পূর্ণ) · Saad Sells · Chris Voss · Dale Carnegie · Exactly What to Say · Stephen King · Fazio No-Call System · Commercial Roofing Industry Mastery*
 
+> ⚠️ **পুরনো। এখন `20-SALES-DOJO.md` ব্যবহার করো।**
+> ৭ অক্টোবর ২০২৬-এ Dihan সিদ্ধান্ত নিয়েছে: এখন থেকে ফোন আর মিটিং করা হবে, শুধু async না।
+> নতুন ফাইলে চ্যাট, ফোন, মিটিং, survival kit, industry, ফ্রেজ আর practice system একসাথে আছে।
+> এই ফাইলটা রেফারেন্স হিসেবে রাখা হলো।
+
 > **এই ফাইলটা non-negotiable।** এখানে যা লেখা আছে সেটাই নিয়ম। মন খারাপ হলে বা "আজ অন্যভাবে করি" মনে হলে — এই ফাইলে ফিরে আসবে। অনুভূতি না, এই সিস্টেম চলবে।
 
 ---
