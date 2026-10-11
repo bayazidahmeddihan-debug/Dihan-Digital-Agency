@@ -63,3 +63,7 @@ Navigator খুলতে `Ctrl + I` (Mac-এ `Cmd + I`)। সেকশন ট�
 - **মোবাইল মেনু:** ফ্রি Elementor-এ hamburger মেনু (Nav Menu widget) নেই, ওটা Pro-তে আছে। তাই মোবাইলে মেনুর লিংকগুলো মাঝখানে ২ লাইনে সাজানো থাকে।
 - **এলাকার chip-গুলো** একটা Text Editor-এ আছে। নতুন এলাকা যোগ করতে **Text** ট্যাবে গিয়ে একটা `<span ...>` লাইন কপি করে নাম বদলান।
 - **Google Map** একটা HTML widget-এ আছে। বদলাতে চাইলে Google Maps থেকে নতুন embed কোড পেস্ট করুন।
+
+## Test করা হয়েছে
+
+টেমপ্লেটটা একটা আসল WordPress + Elementor-এ import করে test করা হয়েছে: কোনো error ছাড়াই import হয়েছে, ১৩টা সেকশনই ঠিকঠাক render হয়েছে, আর Desktop (1440px), iPad (820px) আর Phone (390px)-এ কোথাও পাশে scroll আসে না। Screenshot আছে `preview/` ফোল্ডারে। ওখানে logo আর ISO/SMAS badge খালি দেখাচ্ছে কারণ test পরিবেশ থেকে পুরনো সাইটের ছবি নামানো যায়নি। আপনার সাইটে import করলে ওগুলো নিজে থেকেই চলে আসা উচিত, না এলে Media থেকে বসিয়ে দেবেন।

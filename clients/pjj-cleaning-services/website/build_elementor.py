@@ -296,7 +296,7 @@ header = section("Header (logo + menu + button)", [
     con([
         con([
             image(LOGO, "PJJ Cleaning Services logo", 52, dim(14), border=BORDER,
-                  width=px(52), _element_width="auto", image_border_width=dim(1),
+                  width=px(52), _element_width="auto", _flex_align_self="center", image_border_width=dim(1),
                   _padding=dim(5), _background_background="classic", _background_color=WHITE,
                   _border_radius=dim(14)),
             con([
@@ -306,7 +306,7 @@ header = section("Header (logo + menu + button)", [
             ], gap_px=4, width=px(100, "%"), _flex_size="none"),
         ], direction="row", gap_px=12, flex_align_items="center", flex_wrap="nowrap",
             width=px(260), width_tablet=px(100, "%"), width_mobile=px(100, "%"),
-            flex_justify_content_tablet="center"),
+            flex_justify_content_tablet="center", flex_justify_content_mobile="center"),
         icon_list([(t, "", u) for t, u in NAV_ITEMS], view="inline", text_color=ONYX, icon_color=GOLD,
                   size=13, space=26, icon_size=0, weight="600", hover=TEAL,
                   icon_align_tablet="center", icon_align_mobile="center", space_between_mobile=px(16)),
@@ -465,7 +465,7 @@ POINTS = [
 
 def point(ico, title, body):
     st = {"selected_icon": icon(ico), "view": "default", "title_text": title, "description_text": body,
-          "position": "left", "title_size": "h3", "text_align": "left", "content_vertical_alignment": "top",
+          "position": "left", "position_tablet": "left", "position_mobile": "left", "title_size": "h3", "text_align": "left", "content_vertical_alignment": "top",
           "primary_color": TEAL, "icon_size": px(18), "icon_space": px(12), "title_bottom_space": px(4),
           "title_color": ONYX, "description_color": MUTED}
     st.update(typo("title_typography", SORA, 14, "700", 1.35))
@@ -774,7 +774,7 @@ footer = section("Footer", [
     grid([
         con([
             image(LOGO, "PJJ Cleaning Services logo", 72, dim(16), border=WHITE, width=px(96),
-                  _element_width="auto", _padding=dim(12), _background_background="classic",
+                  _element_width="initial", _element_custom_width=px(120), _flex_align_self="flex-start", _padding=dim(12), _background_background="classic",
                   _background_color=WHITE, _border_radius=dim(16), **{"object-fit": "contain"}),
             text("<p>PJJ Cleaning Services is the trading name of PJ&amp;J Company Limited, registered in "
                  "England. Public liability insurance held.</p>", 14, "rgba(255,255,255,0.7)"),
