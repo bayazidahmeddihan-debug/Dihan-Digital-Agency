@@ -1,0 +1,66 @@
+<!-- PJJ · Service areas section (full width) — paste into an Elementor "HTML" widget -->
+<section class="pjj-areas" id="areas">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500&display=swap');
+    .pjj-areas{width:100%;margin:0;background:#FBF7F0;padding:104px 0;box-sizing:border-box;font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;color:#010C11}
+    .pjj-areas *,.pjj-areas *::before,.pjj-areas *::after{box-sizing:border-box}
+    .pjj-areas__inner{max-width:1240px;margin:0 auto;padding:0 22px;display:grid;grid-template-columns:1.15fr .85fr;gap:70px;align-items:center}
+    .pjj-areas__text{min-width:0}
+    .pjj-areas__eyebrow{display:inline-block;background:#010C11;color:#D4B056;border-radius:999px;padding:6px 16px;font-family:'Sora',system-ui,sans-serif;font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;line-height:1.3}
+    .pjj-areas__title{margin:18px 0 0;font-family:'Sora',system-ui,sans-serif;font-size:clamp(1.55rem,3vw,2.25rem);font-weight:800;line-height:1.07;letter-spacing:-.01em;text-transform:uppercase;color:#010C11}
+    .pjj-areas__intro{margin:16px 0 0;max-width:600px;font-size:15px;line-height:1.6;color:#6E6E6E}
+    .pjj-areas__chips{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 0;padding:0;list-style:none}
+    .pjj-areas__chips li{margin:0;padding:9px 16px;border:1px solid #E9DFCC;border-radius:999px;background:#FFFFFF;font-size:13px;font-weight:500;line-height:1.3;color:#010C11;transition:border-color .3s,color .3s}
+    .pjj-areas__chips li:hover{border-color:#D4B056;color:#005F5F}
+    .pjj-areas__note{display:flex;align-items:flex-start;gap:10px;margin:28px 0 0;font-size:14px;line-height:1.6;color:#6E6E6E}
+    .pjj-areas__note svg{flex:0 0 auto;margin-top:3px;color:#005F5F}
+    .pjj-areas__map{min-width:0;border:1px solid #D4B056;border-radius:32px 80px 32px 32px;overflow:hidden;background:#F1EBDF}
+    .pjj-areas__map iframe{display:block;width:100%;height:420px;border:0}
+    @media (max-width:1024px){
+      .pjj-areas{padding:80px 0}
+      .pjj-areas__inner{grid-template-columns:1fr;gap:44px}
+    }
+    @media (max-width:640px){
+      .pjj-areas{padding:64px 0}
+      .pjj-areas__inner{padding:0 18px}
+      .pjj-areas__map{border-radius:24px 56px 24px 24px}
+      .pjj-areas__map iframe{height:320px}
+    }
+  </style>
+
+  <div class="pjj-areas__inner">
+    <div class="pjj-areas__text">
+      <span class="pjj-areas__eyebrow">Coverage</span>
+      <h2 class="pjj-areas__title">Service areas we cover</h2>
+      <p class="pjj-areas__intro">We're proud to offer professional cleaning across Manchester and nearby locations, bringing spotless results to homes, offices, schools, warehouses and construction sites throughout the region.</p>
+
+      <ul class="pjj-areas__chips">
+        <li>Manchester City Centre</li>
+        <li>Ardwick</li>
+        <li>Fallowfield</li>
+        <li>Hulme</li>
+        <li>Trafford</li>
+        <li>Didsbury</li>
+        <li>Chorlton-cum-Hardy</li>
+        <li>Wythenshawe</li>
+        <li>Eccles</li>
+        <li>Stretford</li>
+        <li>Sale</li>
+        <li>Manchester Airport</li>
+        <li>Altrincham</li>
+        <li>Stockport</li>
+        <li>Cheadle</li>
+        <li>Wilmslow</li>
+      </ul>
+
+      <p class="pjj-areas__note">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+        <span>Wherever you are in Greater Manchester, our expert cleaners are just a call away — ready to deliver eco-friendly, high-quality cleaning you can trust.</span>
+      </p>
+    </div>
+
+    <div class="pjj-areas__map">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d152058.46793374425!2d-2.24803365!3d53.4521314!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12ff44dc7307361%3A0xb456eab9bcc9a6a8!2sPJJ%20Cleaning%20Services%20%E2%80%93%20House%20%26%20Office%20Cleaning%20in%20Manchester!5e0!3m2!1sen!2suk!4v1791735432383!5m2!1sen!2suk" title="PJJ Cleaning Services service area on Google Maps" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+  </div>
+</section>
